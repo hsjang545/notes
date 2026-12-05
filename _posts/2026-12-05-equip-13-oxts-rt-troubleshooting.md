@@ -4,8 +4,6 @@ description: "OxTS RT 시리즈 GNSS/INS를 쓰다 자주 만나는 증상(장�
 date: 2026-12-05 09:00:00 +0900
 categories: [장비, INS]
 tags: [oxts, ins, gnss, rtk, ntrip, navdisplay, rt-range, troubleshooting]
-series: equip
-series_order: 13
 ---
 
 OxTS RT 시리즈 GNSS/INS는 설정과 주변 환경이 조금만 어긋나도 "장비가 안 보인다", "RTK가 안 잡힌다" 같은 증상을 낸다. 대부분 장비 고장이 아니라 PC 설정, 전원, 보정 경로 문제다. 이 글은 현장에서 자주 만나는 증상을 원인과 대처 방법으로 짧게 정리한 점검표다.
