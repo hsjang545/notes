@@ -5,20 +5,18 @@ icon: fas fa-list-ol
 order: 1
 ---
 
-센서에서 데이터 저장까지 센서 시스템을 만드는 순서대로 다섯 파트로 묶고, 실제로 쓰는 장비와 법규·표준·NCAP을 따로 묶었습니다.
+파트별로 읽는 순서대로 모았습니다. 글이 게시되면 해당 파트가 여기에 나타납니다.
 
 {% assign parts = site.data.series %}
 {% for part in parts %}
 {% assign items = site.posts | where: "series", part.key | sort: "series_order" %}
+{% if items.size > 0 %}
 ## {{ part.title }}
 
 {{ part.summary }}
 
-{% if items.size > 0 %}
 {% for p in items %}
 {{ forloop.index }}. [{{ p.title }}]({{ p.url | relative_url }})
 {% endfor %}
-{% else %}
-_준비 중입니다._
 {% endif %}
 {% endfor %}
