@@ -1,0 +1,21 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script>
+/* 표의 첫 열이 빈 행은 위 묶음에 이어지는 행이다. 왼쪽부터 이어서 빈 칸(둘째 열까지)을 위 칸과 세로로 병합한다. */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.content .table-wrapper > table:not(.grouped)').forEach(function (table) {
+    var heads = [], merged = false;
+    table.querySelectorAll('tbody > tr').forEach(function (row) {
+      var cells = Array.from(row.cells), n = 0;
+      while (n < 2 && heads[n] && cells[n] && !cells[n].textContent.trim() && !cells[n].children.length) {
+        cells[n].remove();
+        heads[n].rowSpan += 1;
+        merged = true;
+        n += 1;
+      }
+      if (n === 0) { row.classList.add('group-start'); }
+      for (; n < 2; n += 1) { heads[n] = cells[n]; }
+    });
+    if (merged) { table.classList.add('grouped'); }
+  });
+});
+</script>

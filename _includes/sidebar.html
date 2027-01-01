@@ -1,0 +1,22 @@
+<!-- 상단 바. 테마의 왼쪽 사이드바를 대신한다(이력 사이트와 같은 모양). id는 테마 스크립트가 쓰므로 유지한다. -->
+<aside aria-label="Sidebar" id="sidebar">
+  <div class="masthead">
+    <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <span class="site-subtitle">{{ site.tagline }}</span>
+    <nav aria-label="사이트 메뉴">
+      <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>글 목록</a>
+      {% for tab in site.tabs %}<a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>{{ tab.title }}</a>{% if forloop.first %}<a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' or page.layout == 'tag' %} aria-current="page"{% endif %}>태그</a>{% endif %}{% endfor %}
+      <a href="{{ site.url }}/">소개</a>
+    </nav>
+    <div class="dropdown mode">
+      <button type="button" class="btn btn-link" aria-label="화면 밝기" id="mode-toggle" data-bs-toggle="dropdown">
+        <i class="fa-regular fa-sun" data-theme-mode="light"></i><i class="fa-regular fa-moon" data-theme-mode="dark"></i><i class="fa-solid fa-display" data-theme-mode="system"></i>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end">
+        <li><button class="dropdown-item" type="button" data-theme-mode="light">밝게</button></li>
+        <li><button class="dropdown-item" type="button" data-theme-mode="dark">어둡게</button></li>
+        <li><button class="dropdown-item" type="button" data-theme-mode="system">시스템 설정</button></li>
+      </ul>
+    </div>
+  </div>
+</aside>

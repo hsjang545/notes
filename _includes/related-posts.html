@@ -1,0 +1,14 @@
+<!-- 관련 글. 목록은 _plugins/related-posts.rb가 본문 링크로 만든다. -->
+{% if page.related.size > 0 %}
+  <aside id="related-posts" aria-labelledby="related-label">
+    <h3 id="related-label">관련 글</h3>
+    <ul class="related-list">
+      {% for item in page.related %}
+        <li>
+          <a href="{{ item.url | relative_url }}">{{ item.title | escape }}</a>
+          {% if item.description != '' %}<p>{{ item.description | escape }}</p>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  </aside>
+{% endif %}
