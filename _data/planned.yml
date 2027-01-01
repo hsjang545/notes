@@ -35,12 +35,66 @@
     - 레이더-라이다 외부 캘리브레이션
     - 센서 간 시간 오프셋 추정
 인지:
-  객체 검출과 추적:
+  인지 개요:
+    - 자율주행 인지 기능의 종류와 처리 구조
+    - 인지 모델의 backbone 비교와 선택 기준
+    - 자율주행 인지 데이터셋의 비교와 선택 기준
+  객체 검출:
     - 카메라 object detection의 원리와 방법 비교
+    - 카메라 3D object detection의 원리와 방법 비교
+    - 라이다 point cloud의 지면 분리와 clustering
+    - 라이다 3D object detection의 원리와 방법 비교
+    - 레이더 object detection의 원리와 방법 비교
+  객체 추적과 예측:
     - 다중 객체 tracking의 원리와 방법 비교
+    - Data association 방법의 비교와 선택 기준
+    - 주변 차량과 보행자의 trajectory prediction 방법 비교
   차선과 영역 인식:
     - Semantic segmentation의 원리와 방법 비교
+    - Instance segmentation과 panoptic segmentation의 비교
+    - 주행 가능 영역 검출의 원리와 방법 비교
     - 차선 검출의 원리와 방법 비교
+  신호등과 표지 인식:
+    - 신호등 검출과 상태 인식 방법 비교
+    - 교통 표지 검출과 분류 방법 비교
+  BEV와 occupancy:
+    - 다중 카메라 BEV 변환의 원리와 방법 비교
+    - Occupancy grid map의 원리와 갱신 방법
+    - 3D occupancy prediction의 원리와 방법 비교
+    - Online HD map 생성의 원리와 방법 비교
+  센서 퓨전 인지:
+    - Early, mid, late fusion의 비교와 선택 기준
+    - 카메라-라이다 퓨전 object detection 방법 비교
+    - 카메라-레이더 퓨전 object detection 방법 비교
+  인지 성능 평가와 탑재:
+    - Object detection 평가 지표 IoU, AP, mAP, NDS의 계산
+    - 다중 객체 tracking 평가 지표 MOTA, IDF1, HOTA의 비교
+    - 날씨와 조도에 따른 인지 성능 저하와 평가 방법
+    - 인지 모델의 경량화와 차량용 컴퓨터 탑재
+E2E·VLA:
+  E2E 개요:
+    - Modular 구조와 E2E 구조의 비교와 선택 기준
+    - E2E 자율주행 모델의 종류와 비교
+    - VLM, VLA, world model의 차이와 자율주행에서의 역할
+  주행 policy 학습:
+    - Imitation learning을 이용한 주행 policy 학습
+    - Reinforcement learning을 이용한 주행 policy 학습
+    - Diffusion 모델을 이용한 trajectory 생성
+    - World model의 원리와 E2E 학습 적용
+  VLA 모델:
+    - VLA 모델의 구조와 구성 요소
+    - VLA 모델의 action 출력 방식 비교
+    - 자율주행 VLA 모델의 종류와 비교
+    - VLA 모델의 chain-of-thought reasoning과 한계
+    - VLM과 E2E planner를 결합한 dual-system 구조
+  학습 데이터와 평가:
+    - E2E와 VLA 학습용 주행 데이터의 구성과 선별
+    - Open-loop 평가와 closed-loop 평가의 비교
+    - E2E 자율주행 benchmark의 비교와 선택 기준
+    - Neural rendering을 이용한 closed-loop 시뮬레이션
+  차량 적용과 안전:
+    - E2E와 VLA 모델의 경량화와 실시간 추론
+    - E2E 자율주행의 안전 검증과 rule 기반 감시 구조
 차량 시스템:
   차량 구조:
     - 차량의 구동, 제동, 조향, 현가 장치의 구조
