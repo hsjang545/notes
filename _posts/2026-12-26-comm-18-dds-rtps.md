@@ -2,7 +2,7 @@
 title: "DDS와 RTPS의 구조"
 description: "DDS의 domain, participant, topic, writer와 reader, RTPS의 discovery와 메시지 구조, 재전송, QoS 호환 규칙을 ROS 2 Humble에서 잡은 실제 바이트로 설명한다."
 date: 2026-12-26 18:50:00 +0900
-categories: [통신, 차량 네트워크]
+categories: [차량 시스템, 차량 내부 통신]
 tags: [dds, rtps, discovery, qos, cdr, ros2, fastdds, cyclonedds]
 series: comm
 series_order: 18

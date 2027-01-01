@@ -2,7 +2,7 @@
 title: "SDV와 AIDV의 정의와 E/E 구조"
 description: "SDV와 AIDV라는 용어의 정의와 차이, SDV 단계 구분, domain 구조와 zonal 구조의 차이, zone 제어기와 중앙 컴퓨터의 역할, 공개된 배선·제어기 감소 수치, 현대차그룹과 현대모비스의 발표 내용."
 date: 2026-12-26 17:50:00 +0900
-categories: [SDV·AIDV, 개념과 E/E 구조]
+categories: [차량 시스템, E/E 구조와 SDV]
 tags: [sdv, aidv, ee-architecture, zonal, zone-controller, hpc, ota, hyundai, hyundai-mobis]
 series: sdv
 series_order: 1
