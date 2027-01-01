@@ -14,8 +14,10 @@ Jekyll::Hooks.register :site, :post_read do |site|
     subs.each do |sub, titles|
       raise "planned.yml: categories.yml에 없는 분류다: #{category} > #{sub}" unless known.include?(sub)
 
-      titles.each_with_index do |title, i|
-        site.data['title_only'] << { 'title' => title, 'categories' => [category, sub], 'path' => format('~planned-%03d', i) }
+      # "- 묶음 이름: [제목, ...]"으로 적은 항목은 그 묶음 아래에 나온다.
+      rows = titles.flat_map { |t| t.is_a?(Hash) ? t.flat_map { |g, ts| ts.map { |x| [x, g] } } : [[t, nil]] }
+      rows.each_with_index do |(title, group), i|
+        site.data['title_only'] << { 'title' => title, 'categories' => [category, sub], 'group' => group, 'path' => format('~planned-%03d', i) }
       end
     end
   end
