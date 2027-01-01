@@ -1,34 +1,50 @@
 # 첫 화면 글 목록의 분류 순서. 글 front matter의 categories: [대분류, 소분류]와 이름이 같아야 한다.
 # 소분류 이름은 전체에서 겹치면 안 된다(테마가 이름으로 페이지를 만든다).
+# part는 첫 화면의 구성도(_includes/fig-overview.html)에서 그 분류가 속한 묶음이다. 분류를 바꾸면 구성도도 고친다.
 - name: 센서
+  part: 실시간 처리
   sub: [센서 개요와 선정, 카메라, 레이더, 라이다, GNSS·IMU, 좌표계와 검증, 센서 퓨전]
   group: [구조와 선정, 신호 처리와 데이터, 캘리브레이션, 3D 비전]
 - name: 인지
+  part: 실시간 처리
   sub: [객체 검출과 추적, 차선과 영역 인식]
 - name: 차량 시스템
+  part: 공통 기반
   sub: [차량 구조, 제어기(ECU), E/E 구조와 SDV, 차량 내부 통신, 차량 신호]
 - name: 통신
+  part: 공통 기반
   sub: [센서 인터페이스]
 - name: ROS 2
+  part: 공통 기반
   sub: [DDS와 시간, rosbag2]
 - name: 시간 동기화
+  part: 공통 기반
   sub: [동기화 기초, NTP·PTP·PPS, 센서 timestamp, 동기화 점검]
 - name: 데이터 취득
+  part: 시험과 검증
   sub: [취득 시스템 구성, 녹화와 운용, 데이터 점검과 후처리]
 - name: ADAS 기능
+  part: 실시간 처리
   sub: [기능 개요, 종방향 기능, 횡방향 기능, 주행 보조와 주차, 기능 통합]
 - name: 인캐빈 모니터링
+  part: 실시간 처리
   sub: [인캐빈 센서, 탑승자 자세와 이동량]
 - name: 장비 및 SW
+  part: 시험과 검증
   sub: [개요와 선정, OxTS, Vector, dSPACE, NVIDIA, Dewesoft, 주행 시뮬레이터, 센서와 시험 장비, 주행시험장]
 - name: 법규·표준·NCAP
+  part: 시험과 검증
   sub: [기관과 제도, 법규와 인증, 충돌안전 기준, 안전 표준, NCAP, 기능별 평가 기준]
 - name: V&V
+  part: 시험과 검증
   sub: [검증 체계와 추적성, 시험 설계, 시험 수행과 판정]
 - name: 차량 동역학
+  part: 실시간 처리
   sub: [모델 개요, 타이어 모델, Vehicle 모델, Roll과 승차감, 추정과 제어]
   group: [Bicycle 모델, Multi-DoF 모델, 트레일러 모델]
 - name: 좌표계와 자세 표현
+  part: 공통 기반
   sub: [좌표계, 자세와 변환, 경로와 충돌 판단]
 - name: 제어와 상태 추정
+  part: 실시간 처리
   sub: [제어 이론, 제어기, Motion 모델, 상태 추정]

@@ -3,37 +3,53 @@
 layout: page
 title: 글 목록
 ---
-{% assign all = site.posts | concat: site.data.title_only %}
-<div class="post-index">
-<input type="checkbox" id="posted-only">
-
-<section class="recent" aria-label="최근 글">
-<h2>최근 글</h2>
-<ul>
-{% for p in site.posts limit: 4 %}<li><a href="{{ p.url | relative_url }}"><span class="recent-cat">{{ p.categories[0] }}</span><span class="recent-name">{{ p.title }}</span><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%Y-%m-%d' }}</time></a></li>
-{% endfor %}</ul>
-</section>
-
-<nav class="cat-nav" aria-label="분류 바로가기">
-{% for c in site.data.categories %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}{% assign group = all | where_exp: "p", "p.categories[0] == c.name" %}{% if group.size > 0 %}<a href="#{{ c.name | slugify }}"{% if posted.size == 0 %} class="empty"{% endif %}>{{ c.name }}{% if posted.size > 0 %} <b>{{ posted.size }}</b>{% endif %}</a>
-{% endif %}{% endfor %}</nav>
-
-<p class="index-legend"><span>게시한 글 {{ site.posts.size }}편, 준비 중인 글 {{ site.data.title_only.size }}편. 회색 제목은 준비 중인 글이다.</span><label for="posted-only">게시한 글만 보기</label></p>
-
-{% for c in site.data.categories %}{% assign group = all | where_exp: "p", "p.categories[0] == c.name" %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}{% if group.size > 0 %}
-<section class="cat" id="{{ c.name | slugify }}">
-<div class="cat-head"><h2>{{ c.name }}</h2><p>게시 {{ posted.size }} / 전체 {{ group.size }}</p></div>
-<div class="cat-body">
-{% for s in c.sub %}{% assign items = group | where_exp: "p", "p.categories[1] == s" | sort: "path" %}{% if items.size > 0 %}<div class="cat-sub">
+{% assign all = site.posts | concat: site.data.title_only %}{% assign parts = "실시간 처리,공통 기반,시험과 검증" | split: "," %}
+<div class="note-index">
+{% include fig-overview.html %}
+<div class="browse" id="browse">
+<nav class="note-nav" aria-label="분류">
+{% for part in parts %}<h2>{{ part }}</h2><ul>
+{% for c in site.data.categories %}{% if c.part == part %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}<li><a href="#{{ c.name | slugify }}">{{ c.name }}{% if posted.size > 0 %}<b>{{ posted.size }}</b>{% endif %}</a></li>
+{% endif %}{% endfor %}</ul>{% endfor %}
+</nav>
+<div class="note-cats">
+{% for part in parts %}{% for c in site.data.categories %}{% if c.part == part %}{% assign group = all | where_exp: "p", "p.categories[0] == c.name" %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}
+<section class="note-cat" id="{{ c.name | slugify }}">
+<h2>{{ c.name }}</h2>
+<p class="note-count">게시한 글 {{ posted.size }}편, 준비 중인 글 {{ group.size | minus: posted.size }}편(회색)</p>
+{% for s in c.sub %}{% assign items = group | where_exp: "p", "p.categories[1] == s" | sort: "path" %}{% if items.size > 0 %}<div class="note-sub">
 <h3>{{ s }}</h3>
-{% assign plain = items | where_exp: "p", "p.group == nil" %}{% if plain.size > 0 %}<ul>
-{% for p in plain %}<li>{% if p.url %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}<span>{{ p.title }}</span>{% endif %}</li>
-{% endfor %}</ul>
-{% endif %}{% for g in c.group %}{% assign grouped = items | where: "group", g %}{% if grouped.size > 0 %}<div class="cat-group"><h4>{{ g }}</h4><ul>
-{% for p in grouped %}<li>{% if p.url %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}<span>{{ p.title }}</span>{% endif %}</li>
-{% endfor %}</ul></div>
-{% endif %}{% endfor %}</div>
-{% endif %}{% endfor %}</div>
-</section>
-{% endif %}{% endfor %}
+<div>{% assign plain = items | where_exp: "p", "p.group == nil" %}{% if plain.size > 0 %}<ul>
+{% for p in plain %}<li>{% if p.url %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</li>
+{% endfor %}</ul>{% endif %}{% for g in c.group %}{% assign grouped = items | where: "group", g %}{% if grouped.size > 0 %}<h4>{{ g }}</h4><ul>
+{% for p in grouped %}<li>{% if p.url %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</li>
+{% endfor %}</ul>{% endif %}{% endfor %}</div>
 </div>
+{% endif %}{% endfor %}</section>
+{% endif %}{% endfor %}{% endfor %}
+</div>
+</div>
+</div>
+<script>
+/* 고른 분류 하나만 보인다. 스크립트가 꺼져 있으면 모든 분류가 이어서 나온다. */
+(function () {
+  var root = document.querySelector('.note-index'), cats = Array.from(root.querySelectorAll('.note-cat')), links = Array.from(root.querySelectorAll('a[href^="#"]'));
+  function show(id) {
+    var cur = cats.find(function (c) { return c.id === id; }) || cats[0];
+    cats.forEach(function (c) { c.hidden = c !== cur; });
+    links.forEach(function (a) { if (decodeURIComponent(a.getAttribute('href').slice(1)) === cur.id) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); } });
+  }
+  function fromHash() { show(decodeURIComponent(location.hash.slice(1))); }
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      history.pushState(null, '', a.getAttribute('href'));
+      fromHash();
+      if (a.closest('svg')) { document.getElementById('browse').scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+  window.addEventListener('popstate', fromHash);
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+})();
+</script>
