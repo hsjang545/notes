@@ -101,6 +101,41 @@ E2E·VLA:
     - 차량 제어기(ECU)의 종류와 역할
   차량 신호:
     - 차량 휠 속도·조향각·yaw rate 신호의 오차와 보정
+운영체제와 AUTOSAR:
+  운영체제 기초:
+    - 운영체제의 역할과 GPOS, RTOS의 비교와 선택 기준
+    - Process와 thread의 차이와 context switching
+    - CPU scheduling 방법의 비교
+    - Mutex, semaphore, condition variable의 비교와 선택 기준
+    - Deadlock의 발생 조건과 예방 방법
+    - 가상 메모리와 paging, cache의 동작
+    - Interrupt와 DMA를 이용한 입출력 처리
+    - IPC 방법의 비교와 선택 기준
+  RTOS:
+    - RTOS의 구조와 hard·soft real-time의 차이
+    - FreeRTOS, Zephyr, QNX, VxWorks의 비교와 선택 기준
+    - Rate monotonic과 EDF scheduling의 schedulability 분석
+    - Priority inversion과 priority inheritance, priority ceiling
+    - WCET와 scheduling jitter의 측정과 분석
+    - RTOS의 memory 관리와 memory protection
+    - Watchdog을 이용한 task 감시
+    - FreeRTOS의 구성과 task 작성 방법
+    - PREEMPT_RT 리눅스의 구조와 지연 측정
+  AUTOSAR:
+    - AUTOSAR Classic Platform과 Adaptive Platform의 비교
+    - AUTOSAR Classic의 계층 구조와 BSW
+    - AUTOSAR SWC와 RTE의 구조
+    - OSEK와 AUTOSAR OS의 task와 scalability class
+    - AUTOSAR 통신 stack과 PDU의 구조
+    - AUTOSAR 진단 stack DCM, DEM과 NvM의 구조
+    - AUTOSAR E2E 보호와 SecOC의 비교
+    - AUTOSAR Adaptive의 구조와 ara::com
+    - ARXML과 AUTOSAR 개발 절차
+  부팅과 가상화:
+    - 차량 제어기의 부팅 절차와 secure boot
+    - Flash bootloader와 A/B 업데이트의 구조
+    - 차량용 hypervisor의 종류와 선택 기준
+    - Multicore 제어기의 SMP와 AMP 비교
 통신:
   통신 기초:
     - 통신 시스템의 구성과 아날로그·디지털 통신의 비교
@@ -152,6 +187,10 @@ E2E·VLA:
     - 5G NR의 망 구조와 numerology
     - 5G의 eMBB, URLLC, mMTC와 network slicing
     - 이동통신을 이용한 차량 원격 주행의 지연과 요구 조건
+  근거리 무선 통신:
+    - 근거리 무선 통신 Bluetooth, Wi-Fi, NFC, UWB의 비교
+    - RKE와 TPMS의 무선 통신 구조
+    - BLE와 UWB를 이용한 digital key의 위치 확인
   차량용 통신:
     - 내부 네트워크:
       - 차량용 통신의 종류와 구성
@@ -166,17 +205,11 @@ E2E·VLA:
       - 인포테인먼트 통신 MOST와 A2B의 비교
       - 상용차용 SAE J1939의 메시지 구조
       - 차량 gateway의 routing과 네트워크 분리
-      - AUTOSAR 통신 stack과 PDU의 구조
       - 차량 네트워크의 wake-up과 network management
-      - AUTOSAR E2E 보호와 SecOC의 비교
     - 진단과 계측:
       - 차량 진단 통신 UDS와 ISO-TP의 구조
       - OBD-II의 구조와 표준 진단 항목
       - CCP와 XCP를 이용한 ECU measurement와 calibration
-    - 근거리 무선:
-      - 차량용 근거리 무선 Bluetooth, Wi-Fi, NFC, UWB의 비교
-      - RKE와 TPMS의 무선 통신 구조
-      - BLE와 UWB를 이용한 digital key의 위치 확인
     - V2X와 외부 통신:
       - V2X 통신의 종류와 서비스
       - IEEE 802.11p(WAVE, DSRC)와 C-V2X의 비교
@@ -434,3 +467,32 @@ V&V:
     - 확장 칼만 필터(EKF)의 선형화와 적용
     - 무향 칼만 필터(UKF)의 sigma point와 적용
     - Particle filter의 resampling과 적용
+자료구조와 알고리즘:
+  자료구조:
+    - 시간 복잡도와 공간 복잡도의 계산
+    - Array와 linked list의 비교
+    - Stack, queue, deque의 구조와 용도
+    - Ring buffer를 이용한 센서 데이터 처리
+    - Hash table의 원리와 충돌 처리
+    - Binary search tree와 balanced tree의 비교
+    - Heap과 priority queue의 구조
+    - Graph의 표현 방법과 선택 기준
+    - KD-tree, octree, voxel grid의 비교와 선택 기준
+    - C++ STL container의 비교와 선택 기준
+  기본 알고리즘:
+    - 정렬 알고리즘의 비교와 선택 기준
+    - Binary search와 parametric search
+    - 재귀와 divide and conquer
+    - Dynamic programming의 원리와 적용
+    - Greedy 알고리즘의 적용 조건
+    - Backtracking과 branch and bound
+  Graph 알고리즘:
+    - BFS와 DFS의 비교와 적용
+    - 최단 경로 Dijkstra, Bellman-Ford, Floyd-Warshall의 비교
+    - Union-find와 minimum spanning tree
+    - Topological sort와 작업 의존성 처리
+  경로 탐색 알고리즘:
+    - 경로 탐색 알고리즘의 비교와 선택 기준
+    - A* 알고리즘과 heuristic 함수
+    - Hybrid A*를 이용한 주차 경로 탐색
+    - RRT, RRT*, PRM의 비교
