@@ -27,7 +27,7 @@
 
 ## 공개하지 않는 것
 
-고객사·협력사·과제명, 차량, 사용 장비 모델명, 장착 위치, 차량 내부 신호, 실제 IP, 공개 전 논문·특허 내용. 금지어 목록 자체도 비공개라 이 저장소에 두지 않는다. 원본은 `hsjang545/notes-drafts`의 `forbidden.txt`, CI는 저장소 secret `FORBIDDEN_PATTERNS`를 쓴다. 목록을 고치면 secret도 같이 바꾼다.
+과제명, 차량, 사용 장비 모델명, 장착 위치, 차량 내부 신호, 실제 IP, 공개 전 논문·특허 내용. 금지어 목록 자체도 비공개라 이 저장소에 두지 않는다. 원본은 `hsjang545/notes-drafts`의 `forbidden.txt`, CI는 저장소 secret `FORBIDDEN_PATTERNS`를 쓴다. 목록을 고치면 secret도 같이 바꾼다.
 
 ```bash
 grep -vE '^\s*(#|$)' forbidden.txt | gh secret set FORBIDDEN_PATTERNS -R hsjang545/notes
