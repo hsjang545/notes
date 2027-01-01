@@ -108,6 +108,52 @@ E2E·VLA:
   차량 신호:
     - 차량 휠 속도·조향각·yaw rate 신호의 오차와 보정
 통신:
+  통신 기초:
+    - 통신 시스템의 구성과 아날로그·디지털 통신의 비교
+    - 통신에서 사용하는 주파수 대역과 bandwidth, dB 단위
+    - Noise와 SNR, link budget의 계산
+    - 안테나의 gain, beam pattern, 편파
+  아날로그 통신:
+    - 아날로그 변조 AM, FM, PM의 비교와 선택 기준
+    - AM의 원리와 DSB, SSB, VSB 변조
+    - FM과 PM의 원리와 bandwidth 계산
+    - Superheterodyne 수신기의 구조와 image 주파수
+    - PLL의 원리와 주파수 합성, 복조
+    - 아날로그 변조 방식의 SNR 성능 비교
+  디지털 통신:
+    - PCM과 source coding의 원리
+    - Line coding NRZ, Manchester, 8b/10b, PAM의 비교
+    - Pulse shaping과 ISI, eye diagram
+    - 디지털 변조 ASK, FSK, PSK, QAM의 비교와 선택 기준
+    - Matched filter와 BER의 계산
+    - 반송파 동기와 symbol 동기의 원리
+    - Channel capacity와 Shannon 한계
+    - 오류 검출과 정정 부호 CRC, Hamming, Reed-Solomon, convolutional 부호의 비교
+    - Turbo, LDPC, polar 부호의 비교
+    - 채널 equalizer의 종류와 비교
+    - Spread spectrum DSSS와 FHSS의 비교
+    - OFDM의 원리와 cyclic prefix
+    - 다중화와 다중 접속 FDMA, TDMA, CDMA, OFDMA의 비교
+  이동통신:
+    - 이동통신 1G~5G의 세대별 비교와 6G의 방향
+    - Cellular 망의 구조와 주파수 재사용, handover
+    - 무선 채널의 path loss, shadowing, multipath fading
+    - 차량 속도에 따른 Doppler spread와 coherence time
+    - MIMO와 beamforming의 원리와 비교
+    - LTE의 망 구조와 무선 frame
+    - 5G NR의 망 구조와 numerology
+    - 5G의 eMBB, URLLC, mMTC와 network slicing
+    - 이동통신을 이용한 차량 원격 주행의 지연과 요구 조건
+  차량용 통신:
+    - 차량용 통신의 종류와 구성
+    - CAN, LIN, FlexRay, 차량용 이더넷의 물리층 신호 비교
+    - CAN XL과 10BASE-T1S의 구조와 비교
+    - 차량 진단 통신 UDS와 ISO-TP의 구조
+    - V2X 통신의 종류와 서비스
+    - IEEE 802.11p(WAVE, DSRC)와 C-V2X의 비교
+    - V2X 메시지 BSM, CAM, DENM, SPaT, MAP의 비교
+    - V2X 보안 인증과 개인정보 보호
+    - 텔레매틱스와 OTA 업데이트의 통신 구조
   센서 인터페이스:
     - 이더넷 센서 데이터의 UDP 수신과 패킷 손실
     - 카메라 인터페이스 GMSL, FPD-Link, MIPI CSI-2의 비교
