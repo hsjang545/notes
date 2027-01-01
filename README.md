@@ -11,7 +11,7 @@
 | 할 일 | 위치 |
 | --- | --- |
 | 목차, 글 초안, 공개 금지어 목록 | 비공개 저장소 [hsjang545/notes-drafts](https://github.com/hsjang545/notes-drafts) |
-| 작성 규칙 | `docs/style.md` (앞부분 형식, 공개 금지 기준, 수식·도식·그림 문법) |
+| 작성 규칙 | 비공개 저장소 `notes-drafts`의 `AGENTS.md`와 `docs/`. 이 저장소의 `docs/style.md`는 형식 요약이며, 다르면 `notes-drafts`의 문서를 따른다 |
 | 게시 | 검토한 초안을 이 저장소 `_posts/YYYY-MM-DD-<슬러그>.md`로 만들어 커밋 |
 | 그림 | 스크립트 `tools/figures/<글 파일명>.py`를 커밋하면 Actions `그림 생성`이 `assets/img/<글 파일명>/`의 SVG를 다시 만들어 커밋하고 배포한다 |
 
