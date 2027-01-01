@@ -7,7 +7,6 @@ tags: [sdv, aidv, ee-architecture, zonal, zone-controller, hpc, ota, hyundai, hy
 series: sdv
 series_order: 1
 math: false
-mermaid: true
 ---
 
 > **이 글의 내용**
@@ -71,29 +70,10 @@ _표 3. SDV의 단계. 출처: Automotive World, 2024._
 
 ### 2.1 Domain 구조와 zonal 구조
 
-Domain 구조는 기능으로, zonal 구조는 차량 안의 위치로 제어기를 묶는다.
+Domain 구조는 기능으로, zonal 구조는 차량 안의 위치로 제어기를 묶는다. Zonal 구조에서 여러 기능의 연산을 모아 처리하는 중앙 컴퓨터는 HPC(high-performance computer)라고 부르며, 현대차그룹은 HPVC(high-performance vehicle computer)라고 부른다.
 
-```mermaid
-flowchart TB
-  subgraph D["Domain 구조: 기능별"]
-    G1["Central gateway"] --- P["Powertrain<br/>domain 제어기"] & A["ADAS<br/>domain 제어기"] & B["Body<br/>domain 제어기"]
-    P --- P1["앞, 뒤의<br/>구동 ECU"]
-    A --- A1["앞, 옆, 뒤의<br/>센서"]
-    B --- B1["앞, 옆, 뒤의<br/>차체 ECU"]
-  end
-```
-_그림 1. Domain 구조. 같은 기능의 장치가 차량 곳곳에 있어 배선이 길어진다._
-
-```mermaid
-flowchart TB
-  subgraph Z["Zonal 구조: 위치별"]
-    H["중앙 컴퓨터"] --- Z1["앞 zone 제어기"] & Z2["실내 zone 제어기"] & Z3["뒤 zone 제어기"]
-    Z1 --- S1["앞쪽의 센서,<br/>조명, 액추에이터"]
-    Z2 --- S2["실내의 스위치,<br/>시트, 도어"]
-    Z3 --- S3["뒤쪽의 센서,<br/>조명, 액추에이터"]
-  end
-```
-_그림 2. Zonal 구조. 장치는 가까운 zone 제어기에 연결하고, zone 제어기와 중앙 컴퓨터는 빠른 네트워크로 연결한다._
+![Domain 구조와 zonal 구조의 배선 비교](/assets/img/sdv-01-sdv-aidv-ee-architecture/topology.svg){: width="720" }
+_그림 1. 위에서 본 배선의 개념도. 장치의 수와 위치는 예시다. (a) 같은 기능의 장치가 차량 곳곳에 있어 배선이 길어진다. (b) 장치는 가까운 zone 제어기에 연결하고, zone 제어기와 중앙 컴퓨터는 빠른 네트워크로 연결한다._
 
 | 항목 | Domain 구조 | Zonal 구조 |
 | :---: | :---: | --- |
