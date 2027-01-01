@@ -54,6 +54,9 @@ _표 1. 시험 조건에 따른 안테나 수._
 
 Single antenna는 속도 벡터의 방향(course)과 IMU로 heading을 추정하고, dual antenna는 두 안테나를 잇는 방향으로 heading을 직접 측정한다.
 
+![Single antenna의 course와 heading, dual antenna의 baseline](/assets/img/sensor-12-gnss-dual-antenna/heading-principle.svg){: width="720" }
+_그림 1. 위에서 본 두 방식의 개념도. (a) 속도 방향과 차체 방향은 slip angle $$\beta$$만큼 다르다. (b) 안테나 2의 횡방향 오차 $$\sigma_\perp$$가 heading 오차 $$\sigma_\psi$$가 된다. 각도는 실제보다 크게 그렸다._
+
 | 구분 | 항목 | Single antenna | Dual antenna |
 | :---: | :---: | --- | :---: |
 | 정확도 | 위치 | 같다 | 같다 |
@@ -111,6 +114,11 @@ $$
 $$
 
 OxTS 매뉴얼은 heading이 정확하려면 상대 위치를 약 3 mm로 측정해야 한다고 적는다. Baseline 1 m를 식에 넣으면 0.003 rad, 즉 0.17°로 사양값 0.2°(1σ)와 비슷하다. 길이를 두 배로 하면 오차는 절반이 된다.
+
+그림 2는 이 사양을 2.1의 course 오차와 비교한 것이다. Dual antenna의 오차는 baseline이 1 m이면 약 29 km/h, 2 m이면 약 57 km/h보다 느릴 때 course 오차보다 작다. Single antenna의 INS는 IMU로도 heading을 보정하므로, 실제 heading 오차는 course 오차와 다르다.
+
+![속도에 따른 course 오차와 dual antenna의 heading 오차](/assets/img/sensor-12-gnss-dual-antenna/error-vs-speed.svg){: width="720" }
+_그림 2. 속도에 따른 방향 오차. OxTS 매뉴얼의 속도 정확도 0.1 km/h와 heading 정확도 0.2°(baseline 1 m)를 식에 넣은 계산값이며 실측이 아니다._
 
 | 제품 | Heading 정확도 | 조건 |
 | :---: | :---: | --- |

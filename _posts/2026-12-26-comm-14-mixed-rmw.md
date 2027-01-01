@@ -88,6 +88,11 @@ RMW_IMPLEMENTATION=rmw_cyclonedds_cpp ros2 run demo_nodes_cpp add_two_ints_clien
 
 서비스가 실패하는 것은 요청과 응답을 짝짓는 식별 번호의 위치가 달라서다. Cyclone DDS의 RMW는 번호를 메시지 본문 앞에 붙이고, Fast DDS의 RMW는 본문 밖의 RTPS 정보로 보낸다. 받는 쪽은 본문을 잘못 해석하거나 버린다. Action과 파라미터도 내부에서 서비스를 쓰므로 함께 실패한다. 이 문제는 2020년에 보고됐고 2026년 12월 현재 해결되지 않았다(rmw_cyclonedds 이슈 184번).
 
+그림 1은 위의 시험에서 호출한 `add_two_ints`의 요청이다. Fast DDS의 RMW가 `a`와 `b`를 읽는 위치에 Cyclone DDS의 RMW는 식별 번호를 넣는다.
+
+![두 RMW가 서비스 요청의 식별 번호를 넣는 위치](/assets/img/comm-14-mixed-rmw/request-layout.svg){: width="720" }
+_그림 1. RMW별 서비스 요청의 구성. 숫자는 바이트 수다. `a`와 `b`는 더할 두 정수다._
+
 Cyclone DDS로 만든 action 서버를 Fast DDS 쪽에서 호출하면 다음 오류가 나온다.
 
 ```text

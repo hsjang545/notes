@@ -98,6 +98,9 @@ Topic을 모두 옮기려면 `topics` 대신 Humble에서는 `all: true`, Jazzy�
 
 `std_msgs/Header`가 첫 필드인 메시지는 stamp의 위치가 고정되어 있다. CDR 앞의 4바이트 헤더 뒤에 `sec`(int32)과 `nanosec`(uint32)이 차례로 온다. 메시지를 풀지 않고 이 8바이트만 바꾸면 메시지 형식을 몰라도 되고 이미지처럼 큰 메시지도 다시 직렬화하지 않는다. `tf2_msgs/TFMessage`처럼 배열 안에 header가 들어 있는 형식에는 쓸 수 없고, 역직렬화한 뒤 원소마다 고쳐야 한다.
 
+![MCAP Message 레코드에서 log_time과 header.stamp의 위치](/assets/img/daq-07-mcap-edit/timestamp-layout.svg){: width="720" }
+_그림 1. 두 시각이 저장된 위치. 숫자는 바이트 수이며 칸의 너비는 크기에 비례하지 않는다._
+
 ## 2. 편집 코드
 
 ### 2.1 시험용 bag
