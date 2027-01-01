@@ -12,6 +12,8 @@
 - name: 차량 동역학
   sub: [모델 개요, 타이어 모델, Vehicle 모델, Roll과 승차감, 추정과 제어]
   group: [Bicycle 모델, Multi-DoF 모델, 트레일러 모델]
+- name: 신호처리
+  sub: [신호와 시스템, 푸리에 해석, 필터 설계, 랜덤 프로세스]
 - name: 제어와 상태 추정
   sub: [제어 이론, 제어기, Motion 모델, 상태 추정]
 - name: 차량 시스템

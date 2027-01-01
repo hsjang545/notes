@@ -252,6 +252,33 @@ V&V:
   경로와 충돌 판단:
     - Frenet 좌표계를 이용한 경로 표현과 변환
     - Collision cone과 velocity obstacle을 이용한 충돌 판단
+신호처리:
+  신호와 시스템:
+    - 신호처리의 절차와 분석·필터링 방법의 선택 기준
+    - Sampling과 aliasing, quantization
+    - LTI 시스템과 convolution
+  푸리에 해석:
+    - 푸리에 급수, CTFT, DTFT, DFT의 비교와 관계
+    - 푸리에 급수와 푸리에 변환(CTFT)
+    - DTFT와 DFT
+    - FFT의 원리와 window, 주파수 해상도
+    - STFT와 spectrogram
+    - 2D FFT를 이용한 영상과 레이더 신호 해석
+  필터 설계:
+    - LPF, HPF, BPF, notch 필터의 비교와 선택 기준
+    - z 변환과 디지털 필터의 안정성
+    - Butterworth, Chebyshev, elliptic, Bessel 필터의 비교
+    - FIR 필터의 설계 방법
+    - IIR 필터의 설계와 bilinear transform
+    - 이동평균, 지수평활, median, Savitzky-Golay 필터의 비교
+    - 필터의 group delay와 zero-phase 필터링
+    - Decimation과 interpolation을 이용한 resampling
+    - Gaussian, median, bilateral, Sobel 영상 필터의 비교
+  랜덤 프로세스:
+    - Random process의 stationarity와 ergodicity
+    - Autocorrelation과 power spectral density(PSD)
+    - White noise, colored noise, random walk의 모델
+    - Wiener 필터와 LMS adaptive 필터
 제어와 상태 추정:
   제어 이론:
     - 라플라스 변환과 transfer function
