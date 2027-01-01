@@ -131,22 +131,51 @@ ADAS 기능:
     - 다중 카메라 삼각측량을 이용한 3D 위치 계산
     - IR 반사 마커의 검출과 추적
     - 삼각측량과 IR 마커를 이용한 탑승자 이동량 측정
-장비:
-  INS:
+장비 및 SW:
+  개요와 선정:
+    - 실차 시험 장비의 종류와 역할
+    - CAN 인터페이스의 종류와 선택 기준
+    - 리눅스용 CAN 인터페이스 설정
+  OxTS:
+    - OxTS의 제품군과 용도
     - OxTS RT 시리즈의 구성과 초기화
     - OxTS RT-Range를 이용한 차량 간 상대 측정
     - NCOM, RCOM 프로토콜과 ROS 2 수신
-  레이더·카메라 장비:
+  Vector:
+    - Vector의 제품군과 용도
+    - CANoe, CANalyzer, CANape의 비교와 선택 기준
+    - CANoe의 구성과 사용 방법
+    - CANalyzer의 구성과 사용 방법
+    - CANape를 이용한 ECU measurement와 calibration
+    - Vector VN 인터페이스의 종류와 선택 기준
+  dSPACE:
+    - dSPACE의 제품군과 용도
+    - MicroAutoBox를 이용한 rapid control prototyping
+    - SCALEXIO를 이용한 HIL 시험
+    - VEOS를 이용한 SIL 시험
+    - ControlDesk의 구성과 사용 방법
+    - ASM과 AURELION을 이용한 차량·센서 시뮬레이션
+  NVIDIA:
+    - NVIDIA의 자율주행 제품군과 용도
+    - DRIVE AGX와 DriveOS의 구성
+    - Jetson의 종류와 선택 기준
+    - Omniverse와 Cosmos를 이용한 자율주행 시뮬레이션
+  Dewesoft:
+    - Dewesoft의 제품군과 용도
+    - Dewesoft DAQ 하드웨어의 종류와 선택 기준
+    - DewesoftX를 이용한 차량 데이터 기록
+  주행 시뮬레이터:
+    - 주행 시뮬레이터의 종류와 선택 기준
+    - CarMaker의 구성과 사용 방법
+    - CarSim의 구성과 사용 방법
+    - Simcenter Prescan의 구성과 사용 방법
+    - VTD(Virtual Test Drive)의 구성과 사용 방법
+    - SCANeR의 구성과 사용 방법
+    - CARLA의 구성과 사용 방법
+  센서와 시험 장비:
     - 4D 레이더의 출력 데이터와 수신
     - 4D 레이더의 설정과 시간 동기화
     - GMSL 카메라 그래버의 구성과 운용
-  CAN·DAQ 장비:
-    - CAN 인터페이스의 종류와 선택 기준
-    - CAN 분석 소프트웨어의 종류와 용도
-    - 리눅스용 CAN 인터페이스 설정
-    - 범용 DAQ를 이용한 차량 데이터 기록
-  시험 시스템:
-    - 실차 시험 장비의 종류와 역할
     - 시험 타깃과 조향·페달 로봇
   주행시험장:
     - 국내 자동차 주행시험장(PG)의 시설, 비용, 신청 방법

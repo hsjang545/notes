@@ -2,7 +2,7 @@
 title: "OxTS RT 증상별 대처 방안: 연결, 전원, 초기화, RTK, NTRIP, RT-Range"
 description: "OxTS RT 시리즈 GNSS/INS를 쓰다 자주 만나는 증상(장비가 안 보임, 데이터 끊김, RTK가 잠깐 잡히고 DGPS로 떨어짐, RT-Range 설정 에러 등)을 원인과 대처 방법으로 짧게 정리한다."
 date: 2026-12-05 09:00:00 +0900
-categories: [장비, INS]
+categories: [장비 및 SW, OxTS]
 tags: [oxts, ins, gnss, rtk, ntrip, navdisplay, rt-range, troubleshooting]
 ---
 

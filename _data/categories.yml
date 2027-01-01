@@ -19,8 +19,8 @@
   sub: [기능 개요, 종방향 기능, 횡방향 기능, 주행 보조와 주차, 기능 통합]
 - name: 인캐빈 모니터링
   sub: [인캐빈 센서, 탑승자 자세와 이동량]
-- name: 장비
-  sub: [INS, 레이더·카메라 장비, CAN·DAQ 장비, 시험 시스템, 주행시험장]
+- name: 장비 및 SW
+  sub: [개요와 선정, OxTS, Vector, dSPACE, NVIDIA, Dewesoft, 주행 시뮬레이터, 센서와 시험 장비, 주행시험장]
 - name: 법규·표준·NCAP
   sub: [기관과 제도, 법규와 인증, 충돌안전 기준, 안전 표준, NCAP, 기능별 평가 기준]
 - name: V&V
