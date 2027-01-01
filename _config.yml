@@ -157,8 +157,6 @@ pwa:
     # shares the same domain name as the current website.
     deny_paths:
 
-paginate: 10
-
 # The base URL of your site
 baseurl: "/notes"
 

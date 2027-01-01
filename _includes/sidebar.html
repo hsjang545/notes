@@ -4,8 +4,8 @@
     <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
     <span class="site-subtitle">{{ site.tagline }}</span>
     <nav aria-label="사이트 메뉴">
-      <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>글 목록</a>
-      {% for tab in site.tabs %}<a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>{{ tab.title }}</a>{% if forloop.first %}<a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' or page.layout == 'tag' %} aria-current="page"{% endif %}>태그</a>{% endif %}{% endfor %}
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>글 목록</a>
+      <a href="{{ '/tags/' | relative_url }}"{% if page.url == '/tags/' or page.layout == 'tag' %} aria-current="page"{% endif %}>태그</a>
       <a href="{{ site.url }}/">소개</a>
     </nav>
     <div class="dropdown mode">

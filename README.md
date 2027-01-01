@@ -21,7 +21,7 @@
 
 `main`에 커밋하면 GitHub Actions(`Build and Deploy`)가 다음을 통과한 경우에만 배포한다. 실패하면 Actions 탭에서 원인을 본다.
 
-1. 공개 금지어 검사(`tools/check-private.sh`): `_posts`, `_tabs`, `_data`, `_config.yml`, `docs`, `README.md`에 금지어가 있거나 `_posts`에 HTML 주석이 남아 있으면 실패
+1. 공개 금지어 검사(`tools/check-private.sh`): `_posts`, `index.html`, `pages`, `_data`, `_config.yml`, `docs`, `README.md`에 금지어가 있거나 `_posts`에 HTML 주석이 남아 있으면 실패
 2. Jekyll 빌드
 3. 내부 링크·이미지 검사(html-proofer)
 

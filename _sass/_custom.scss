@@ -174,21 +174,6 @@ html:root .content .highlight :is(.cp, .nd, .nt, .na, .nv, .nl, .py) { color: va
 .content blockquote.prompt-danger > p:first-child::before { content: "경고"; }
 .content blockquote[class^="prompt-"] > p:first-child::before { display: block; margin-bottom: .2rem; font-size: .88rem; font-weight: 700; color: var(--heading-color); }
 
-/* 글 목록 */
-#post-list { padding: 0 !important; margin-top: 2rem; }
-#post-list .card-wrapper.card { margin: 0; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; background: transparent; box-shadow: none; }
-#post-list .card-wrapper:hover { background: transparent; }
-#post-list .card .post-preview { border-radius: 0; background: transparent; }
-#post-list .card .post-preview::before { display: none; }
-#post-list .card .card-body { padding: 1.35rem 0; }
-#post-list .card h1.card-title { margin: 0 0 .35rem !important; font-size: 1.2rem; font-weight: 700; line-height: 1.45; color: var(--heading-color); }
-#post-list .card .post-preview:hover h1.card-title { color: var(--link-color); }
-#post-list .card .card-text.content { margin-bottom: .6rem !important; font-size: .97rem; line-height: 1.65; }
-#post-list .card .card-text.content p { color: var(--text-muted-color); }
-#post-list .card .post-meta { font-size: .87rem; }
-#post-list .card .post-meta i { display: none; }
-#post-list .card .post-meta time { margin-right: .9rem; }
-
 /* 꼬리 */
 .post-tail-wrapper .share-wrapper { display: none !important; }
 .post-tail-wrapper .post-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
@@ -231,24 +216,63 @@ html:not([data-bs-theme="dark"]) #sidebar #mode-toggle i[data-theme-mode="light"
 }
 #sidebar .masthead .site-subtitle { align-self: center; width: auto; height: auto; min-height: 0; }
 #toc-wrapper::before, .toc-border-cover { display: none !important; }
-#post-list .card-wrapper.card, #post-list .card { box-shadow: none !important; }
 #search input::placeholder { color: var(--on-asphalt-muted) !important; opacity: 1; }
 @media (min-width: 1200px) { #main-wrapper main, #main-wrapper #tail-wrapper { margin-left: -24px; } }
-#post-list .post-preview, #post-list .card-wrapper, #post-list .card { border-left: 0 !important; border-right: 0 !important; border-top: 0 !important; box-shadow: none !important; }
-#post-list .post-preview, #post-list .post-preview::before, #post-list .post-preview::after { border: 0 !important; box-shadow: none !important; }
 
-/* 카테고리 페이지 */
-.content h2.cat-top { margin-top: 2.6rem; padding-bottom: .5rem; border-bottom: 1px solid var(--rule); }
-.content h2.cat-top:first-child { margin-top: 0; }
-.cat-count { margin-left: .35rem; font-size: .9rem; font-weight: 500; color: var(--text-muted-color); }
-.content h3.cat-sub { margin: 1.4rem 0 .35rem; font-size: 1rem; font-weight: 650; }
-.content ul.cat-list { margin: 0; padding: 0; list-style: none; }
-.content ul.cat-list li { padding: .22rem 0; }
-.content ul.cat-list a { border-bottom: 0; }
-.content ul.cat-list .title-only { color: var(--text-muted-color); }
-.content ul.cat-list .cat-group { padding-top: .5rem; }
-.content ul.cat-list .cat-group > span { font-size: .92rem; font-weight: 600; color: var(--text-muted-color); }
-.content ul.cat-list .cat-group > ul { margin: .1rem 0 .3rem; padding: 0 0 0 .9rem; border-left: 2px solid var(--rule); list-style: none; }
+/* 첫 화면의 글 목록(index.html). 대분류는 왼쪽, 소분류는 오른쪽에 여러 열로 놓는다. 오른쪽 패널 없이 전체 폭을 쓴다. */
+#main-wrapper .row:has(.post-index) #panel-wrapper { display: none; }
+#main-wrapper .row:has(.post-index) main { flex: 0 0 100%; width: 100%; max-width: 100%; margin-left: 0; }
+@media (min-width: 850px) {
+  #main-wrapper .row:has(.post-index) main { flex-basis: calc(100% + 48px); width: calc(100% + 48px); max-width: none; margin-inline: -24px; }
+  #main-wrapper .row:has(.post-index) + .row #tail-wrapper { flex-basis: 100%; width: 100%; }
+}
+#main-wrapper article:has(.post-index) { padding-inline: 0 !important; }
+article:has(.post-index) > .dynamic-title { display: block !important; margin: 2.2rem 0 1.4rem; }
+.post-index { font-size: 1rem; line-height: 1.55; }
+.post-index #posted-only { position: absolute; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
+.post-index ul { margin: 0 !important; padding: 0 !important; list-style: none; }
+.post-index li { margin: 0 !important; padding-inline: 0 !important; }
+.post-index ul a { border-bottom: 0 !important; }
+.post-index a { text-decoration: none; }
+.post-index h2, .post-index h3, .post-index h4 { margin: 0 !important; }
+.post-index .recent h2 { margin-bottom: .7rem !important; font-size: 1rem; font-weight: 700; }
+.post-index .recent ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.post-index .recent a { display: flex; flex-direction: column; height: 100%; padding: 1rem 1.1rem; border-radius: 6px; background: var(--note-bg); box-shadow: inset 0 3px 0 var(--rule); color: var(--heading-color); transition: box-shadow .15s; }
+.post-index .recent a:hover { box-shadow: inset 0 3px 0 var(--paint-yellow); }
+.post-index .recent-cat, .post-index .recent time { font-size: .84rem; color: var(--text-muted-color); }
+.post-index .recent-name { margin: .3rem 0 .8rem; font-weight: 650; line-height: 1.5; }
+.post-index .recent time { margin-top: auto; font-variant-numeric: tabular-nums; }
+.post-index .cat-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2.4rem; }
+.post-index .cat-nav a { padding: 5px 13px; border: 1px solid var(--rule) !important; border-radius: 999px; font-size: .92rem; color: var(--heading-color); transition: border-color .15s, background .15s; }
+.post-index .cat-nav a:hover { border-color: var(--text-muted-color) !important; background: var(--note-bg); }
+.post-index .cat-nav a.empty { color: var(--text-muted-color); }
+.post-index .cat-nav b { margin-left: .2rem; font-weight: 700; color: var(--link-color); }
+.post-index .index-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 20px; margin: 1.1rem 0 1.6rem; font-size: .9rem; color: var(--text-muted-color); }
+.post-index .index-legend label { display: inline-flex; align-items: center; gap: .5rem; color: var(--heading-color); cursor: pointer; }
+.post-index .index-legend label::before { content: ""; width: 32px; height: 18px; border-radius: 9px; background: radial-gradient(circle at 9px 50%, #fff 6px, transparent 6.5px) var(--text-muted-color); }
+.post-index #posted-only:checked ~ .index-legend label::before { background: radial-gradient(circle at 23px 50%, #fff 6px, transparent 6.5px) #125a80; }
+.post-index #posted-only:focus-visible ~ .index-legend label { outline: 3px solid var(--paint-yellow); outline-offset: 3px; }
+.post-index .cat { display: grid; grid-template-columns: 196px minmax(0, 1fr); gap: 0 32px; padding: 1.7rem 0 .5rem; border-top: 2px solid var(--heading-color); scroll-margin-top: 1rem; }
+.post-index .cat-head { position: sticky; top: 1.2rem; align-self: start; padding-bottom: 1.2rem; }
+.post-index .cat-head h2 { font-size: 1.28rem; font-weight: 750; line-height: 1.35; }
+.post-index .cat-head p { margin: .3rem 0 0; font-size: .86rem; color: var(--text-muted-color); font-variant-numeric: tabular-nums; }
+.post-index .cat-body { columns: 3 260px; column-gap: 32px; }
+.post-index .cat-sub { break-inside: avoid; padding-bottom: 1.7rem; }
+.post-index .cat-sub h3 { padding-bottom: .4rem; margin-bottom: .45rem !important; border-bottom: 1px solid var(--rule); font-size: 1rem; font-weight: 700; line-height: 1.45; }
+.post-index .cat-sub li { padding: .24rem 0; font-size: .94rem; line-height: 1.5; }
+.post-index .cat-sub a { font-weight: 600; color: var(--link-color); }
+.post-index .cat-sub a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.post-index .cat-sub li > span { color: var(--text-muted-color); }
+.post-index .cat-group { break-inside: avoid; margin-top: .55rem; }
+.post-index .cat-group h4 { font-size: .86rem; font-weight: 700; color: var(--label-color); }
+.post-index #posted-only:checked ~ .cat :is(li:not(:has(a)), .cat-group:not(:has(a)), .cat-sub:not(:has(a))), .post-index #posted-only:checked ~ .cat:not(:has(a)) { display: none; }
+@media (max-width: 991px) {
+  .post-index .recent ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post-index .cat { display: block; }
+  .post-index .cat-head { position: static; display: flex; align-items: baseline; gap: .7rem; padding-bottom: .9rem; }
+  .post-index .cat-head p { margin: 0; }
+}
+@media (max-width: 575px) { .post-index .recent ul { grid-template-columns: 1fr; gap: 10px; } .post-index .recent-name { margin-bottom: .5rem; } }
 
 /* 글 맨 앞 요약 상자. 상자가 있으면 제목 아래 한 줄 설명은 숨긴다(검색 결과와 목록에서는 그대로 쓴다). */
 .content blockquote.prompt-summary { padding: 1.1rem 1.3rem; }

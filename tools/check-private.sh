@@ -5,7 +5,7 @@
 #   로컬: .private/forbidden.txt (한 줄에 정규식 하나, # 주석 가능). 원본은 비공개 저장소 hsjang545/notes-drafts의 forbidden.txt
 #   CI:   GitHub Actions secret FORBIDDEN_PATTERNS (같은 형식)
 #
-# 사용: bash tools/check-private.sh [검사할 경로...]   (기본: _posts _tabs _data _config.yml docs README.md, 있으면 _drafts)
+# 사용: bash tools/check-private.sh [검사할 경로...]   (기본: _posts index.html pages _data _config.yml docs README.md, 있으면 _drafts)
 
 set -euo pipefail
 
@@ -36,7 +36,7 @@ sed -i -e 's/[[:space:]]*#.*$//' -e '/^[[:space:]]*$/d' "$patterns_file"
 if [[ $# -gt 0 ]]; then
   targets=("$@")
 else
-  targets=(_posts _tabs _data _config.yml docs README.md)
+  targets=(_posts index.html pages _data _config.yml docs README.md)
   [[ -d _drafts ]] && targets+=(_drafts)
 fi
 
