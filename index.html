@@ -7,8 +7,8 @@ title: 글 목록
 <div class="post-index">
 <input type="checkbox" id="posted-only">
 
-<section class="recent" aria-labelledby="recent-title">
-<h2 id="recent-title">최근 글</h2>
+<section class="recent" aria-label="최근 글">
+<h2>최근 글</h2>
 <ul>
 {% for p in site.posts limit: 4 %}<li><a href="{{ p.url | relative_url }}"><span class="recent-cat">{{ p.categories[0] }}</span><span class="recent-name">{{ p.title }}</span><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: '%Y-%m-%d' }}</time></a></li>
 {% endfor %}</ul>
