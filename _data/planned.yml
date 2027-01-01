@@ -101,7 +101,15 @@ E2E·VLA:
     - 차량 제어기(ECU)의 종류와 역할
   차량 신호:
     - 차량 휠 속도·조향각·yaw rate 신호의 오차와 보정
-운영체제와 AUTOSAR:
+임베디드 SW:
+  MCU와 개발 환경:
+    - MCU, MPU, SoC의 차이와 차량용 제품의 선택 기준
+    - MCU의 memory map과 주변장치 제어
+    - Startup code와 linker script의 구조
+    - Cross compile과 toolchain 구성
+    - JTAG와 SWD를 이용한 디버깅과 trace
+    - MISRA C·C++와 정적 분석
+    - Fixed-point 연산과 수치 오차
   운영체제 기초:
     - 운영체제의 역할과 GPOS, RTOS의 비교와 선택 기준
     - Process와 thread의 차이와 context switching
@@ -120,22 +128,35 @@ E2E·VLA:
     - RTOS의 memory 관리와 memory protection
     - Watchdog을 이용한 task 감시
     - FreeRTOS의 구성과 task 작성 방법
+  임베디드 리눅스:
+    - 임베디드 리눅스의 구성과 Yocto, Buildroot의 비교
+    - 리눅스 device driver와 device tree
     - PREEMPT_RT 리눅스의 구조와 지연 측정
-  AUTOSAR:
-    - AUTOSAR Classic Platform과 Adaptive Platform의 비교
-    - AUTOSAR Classic의 계층 구조와 BSW
-    - AUTOSAR SWC와 RTE의 구조
-    - OSEK와 AUTOSAR OS의 task와 scalability class
-    - AUTOSAR 통신 stack과 PDU의 구조
-    - AUTOSAR 진단 stack DCM, DEM과 NvM의 구조
-    - AUTOSAR E2E 보호와 SecOC의 비교
-    - AUTOSAR Adaptive의 구조와 ara::com
-    - ARXML과 AUTOSAR 개발 절차
+    - systemd를 이용한 서비스 실행과 감시
   부팅과 가상화:
     - 차량 제어기의 부팅 절차와 secure boot
     - Flash bootloader와 A/B 업데이트의 구조
     - 차량용 hypervisor의 종류와 선택 기준
     - Multicore 제어기의 SMP와 AMP 비교
+  AUTOSAR 개요:
+    - AUTOSAR Classic Platform과 Adaptive Platform의 비교
+    - ARXML과 AUTOSAR 개발 절차
+    - AUTOSAR 개발 도구와 상용 BSW의 종류
+  AUTOSAR Classic:
+    - AUTOSAR Classic의 계층 구조와 BSW
+    - AUTOSAR SWC와 RTE의 구조
+    - OSEK와 AUTOSAR OS의 task와 scalability class
+    - AUTOSAR MCAL과 complex device driver
+    - AUTOSAR mode management EcuM과 BswM
+    - AUTOSAR 통신 stack과 PDU의 구조
+    - AUTOSAR 진단 stack DCM, DEM과 NvM의 구조
+    - AUTOSAR E2E 보호와 SecOC의 비교
+  AUTOSAR Adaptive:
+    - AUTOSAR Adaptive의 구조와 functional cluster
+    - ara::com의 service 통신과 SOME/IP, DDS binding
+    - AUTOSAR Adaptive의 execution management와 state management
+    - AUTOSAR Adaptive의 UCM과 SW 업데이트
+    - AUTOSAR Adaptive와 ROS 2의 비교
 통신:
   통신 기초:
     - 통신 시스템의 구성과 아날로그·디지털 통신의 비교

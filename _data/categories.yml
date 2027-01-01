@@ -22,8 +22,8 @@
   sub: [자료구조, 기본 알고리즘, Graph 알고리즘, 경로 탐색 알고리즘]
 - name: 차량 시스템
   sub: [차량 구조, 제어기(ECU), E/E 구조와 SDV, 차량 신호]
-- name: 운영체제와 AUTOSAR
-  sub: [운영체제 기초, RTOS, AUTOSAR, 부팅과 가상화]
+- name: 임베디드 SW
+  sub: [MCU와 개발 환경, 운영체제 기초, RTOS, 임베디드 리눅스, 부팅과 가상화, AUTOSAR 개요, AUTOSAR Classic, AUTOSAR Adaptive]
 - name: 통신
   sub: [통신 기초, 아날로그 통신, 디지털 통신, 이동통신, 근거리 무선 통신, 차량용 통신, 미들웨어, 센서 인터페이스]
   group: [부호화와 pulse 전송, 디지털 변조, 수신과 동기, 채널 부호, 대역 확산과 다중 접속, 내부 네트워크, 진단과 계측, V2X와 외부 통신]
