@@ -121,19 +121,33 @@ E2E·VLA:
     - PLL의 원리와 주파수 합성, 복조
     - 아날로그 변조 방식의 SNR 성능 비교
   디지털 통신:
-    - PCM과 source coding의 원리
-    - Line coding NRZ, Manchester, 8b/10b, PAM의 비교
-    - Pulse shaping과 ISI, eye diagram
-    - 디지털 변조 ASK, FSK, PSK, QAM의 비교와 선택 기준
-    - Matched filter와 BER의 계산
-    - 반송파 동기와 symbol 동기의 원리
-    - Channel capacity와 Shannon 한계
-    - 오류 검출과 정정 부호 CRC, Hamming, Reed-Solomon, convolutional 부호의 비교
-    - Turbo, LDPC, polar 부호의 비교
-    - 채널 equalizer의 종류와 비교
-    - Spread spectrum DSSS와 FHSS의 비교
-    - OFDM의 원리와 cyclic prefix
-    - 다중화와 다중 접속 FDMA, TDMA, CDMA, OFDMA의 비교
+    - 부호화와 pulse 전송:
+      - PCM과 source coding의 원리
+      - Line coding NRZ, Manchester, 8b/10b, PAM의 비교
+      - Pulse shaping과 ISI, eye diagram
+      - 채널 equalizer의 종류와 비교
+    - 디지털 변조:
+      - 디지털 변조 ASK, FSK, PSK, DPSK, QPSK, QAM의 비교와 선택 기준
+      - ASK와 OOK의 원리와 검파
+      - FSK의 원리와 MSK, GFSK
+      - PSK의 원리와 BPSK의 coherent 검파
+      - DPSK의 원리와 differential 검파
+      - QPSK의 원리와 OQPSK, π/4-DQPSK
+      - QAM의 원리와 차수별 SNR 요구
+    - 수신과 동기:
+      - Matched filter와 BER의 계산
+      - 반송파 동기와 symbol 동기의 원리
+    - 채널 부호:
+      - Channel capacity와 Shannon 한계
+      - 오류 검출과 정정 부호 CRC, Hamming, Reed-Solomon, convolutional 부호의 비교
+      - Turbo, LDPC, polar 부호의 비교
+    - 대역 확산과 다중 접속:
+      - Spread spectrum DSSS와 FHSS의 비교와 선택 기준
+      - DSSS의 원리와 processing gain
+      - FHSS의 원리와 hopping 방식
+      - CDMA의 원리와 확산 부호, near-far 문제
+      - OFDM의 원리와 cyclic prefix
+      - 다중화와 다중 접속 FDMA, TDMA, CDMA, OFDMA의 비교
   이동통신:
     - 이동통신 1G~5G의 세대별 비교와 6G의 방향
     - Cellular 망의 구조와 주파수 재사용, handover
@@ -145,15 +159,34 @@ E2E·VLA:
     - 5G의 eMBB, URLLC, mMTC와 network slicing
     - 이동통신을 이용한 차량 원격 주행의 지연과 요구 조건
   차량용 통신:
-    - 차량용 통신의 종류와 구성
-    - CAN, LIN, FlexRay, 차량용 이더넷의 물리층 신호 비교
-    - CAN XL과 10BASE-T1S의 구조와 비교
-    - 차량 진단 통신 UDS와 ISO-TP의 구조
-    - V2X 통신의 종류와 서비스
-    - IEEE 802.11p(WAVE, DSRC)와 C-V2X의 비교
-    - V2X 메시지 BSM, CAM, DENM, SPaT, MAP의 비교
-    - V2X 보안 인증과 개인정보 보호
-    - 텔레매틱스와 OTA 업데이트의 통신 구조
+    - 내부 네트워크:
+      - 차량용 통신의 종류와 구성
+      - CAN, LIN, FlexRay, 차량용 이더넷의 물리층 신호 비교
+      - CAN XL과 10BASE-T1S의 구조와 비교
+      - LIN과 CXPI의 구조와 비교
+      - 센서용 통신 SENT와 PSI5의 구조와 비교
+      - 인포테인먼트 통신 MOST와 A2B의 비교
+      - 상용차용 SAE J1939의 메시지 구조
+      - 차량 gateway의 routing과 네트워크 분리
+      - AUTOSAR 통신 stack과 PDU의 구조
+      - 차량 네트워크의 wake-up과 network management
+      - AUTOSAR E2E 보호와 SecOC의 비교
+    - 진단과 계측:
+      - 차량 진단 통신 UDS와 ISO-TP의 구조
+      - OBD-II의 구조와 표준 진단 항목
+      - CCP와 XCP를 이용한 ECU measurement와 calibration
+    - 근거리 무선:
+      - 차량용 근거리 무선 Bluetooth, Wi-Fi, NFC, UWB의 비교
+      - RKE와 TPMS의 무선 통신 구조
+      - BLE와 UWB를 이용한 digital key의 위치 확인
+    - V2X와 외부 통신:
+      - V2X 통신의 종류와 서비스
+      - IEEE 802.11p(WAVE, DSRC)와 C-V2X의 비교
+      - V2X 메시지 BSM, CAM, DENM, SPaT, MAP의 비교
+      - V2X 보안 인증과 개인정보 보호
+      - 텔레매틱스와 OTA 업데이트의 통신 구조
+      - eCall의 동작과 통신 구조
+      - 전기차 충전 통신 ISO 15118과 PLC
   센서 인터페이스:
     - 이더넷 센서 데이터의 UDP 수신과 패킷 손실
     - 카메라 인터페이스 GMSL, FPD-Link, MIPI CSI-2의 비교
