@@ -2,7 +2,8 @@
 title: "CAN의 frame 구조와 동작 원리"
 description: "CAN의 버스 신호, 표준·확장 frame의 필드, 중재, bit stuffing, CRC-15, ACK, 오류 처리와 재전송, 우선순위와 응답 시간, DBC 신호 해석, ISO-TP 분할."
 date: 2026-12-26 18:20:00 +0900
-categories: [차량 시스템, 차량 내부 통신]
+categories: [통신, 차량용 통신]
+group: 내부 네트워크
 tags: [can, iso-11898, arbitration, bit-stuffing, crc, dbc, iso-tp]
 series: comm
 series_order: 15

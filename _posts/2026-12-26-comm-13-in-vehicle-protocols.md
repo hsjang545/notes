@@ -2,7 +2,8 @@
 title: "차량 내부 통신 CAN, CAN FD, SOME/IP, DDS, Zenoh의 비교"
 description: "CAN, CAN FD, SOME/IP, DDS, Zenoh의 특징과 장단점, 상대를 찾는 방법, 재전송과 보안, 메시지 크기와 선로 사용률, 논문의 지연·손실 측정."
 date: 2026-12-26 17:30:00 +0900
-categories: [차량 시스템, 차량 내부 통신]
+categories: [통신, 차량용 통신]
+group: 내부 네트워크
 tags: [can, can-fd, some-ip, dds, zenoh, sdv, automotive-ethernet, middleware]
 series: comm
 series_order: 13

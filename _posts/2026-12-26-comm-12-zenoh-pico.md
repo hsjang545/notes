@@ -2,7 +2,8 @@
 title: "zenoh-pico를 이용한 MCU의 Zenoh 통신"
 description: "MCU에서 Zenoh로 데이터를 주고받는 C 라이브러리 zenoh-pico의 구조와 연결 방식, 발행·구독 코드, 메시지 크기와 연결 끊김에 대한 실행 결과."
 date: 2026-12-26 17:10:00 +0900
-categories: [차량 시스템, 차량 내부 통신]
+categories: [통신, 차량용 통신]
+group: 미들웨어
 tags: [zenoh, zenoh-pico, mcu, sdv, pub-sub, zephyr, freertos]
 series: comm
 series_order: 12
