@@ -517,3 +517,14 @@ V&V:
     - A* 알고리즘과 heuristic 함수
     - Hybrid A*를 이용한 주차 경로 탐색
     - RRT, RRT*, PRM의 비교
+  수치 최적화:
+    - 수치 최적화 방법의 비교와 선택 기준
+    - Linear least squares와 QR, SVD 분해
+    - Gradient descent와 Newton 방법의 비교
+    - Gauss-Newton과 Levenberg-Marquardt 방법
+    - 수치 미분, 해석적 미분, 자동 미분의 비교
+    - RANSAC과 robust loss를 이용한 outlier 처리
+    - 회전과 pose의 최적화와 manifold
+    - Constraint가 있는 최적화와 QP
+    - Bundle adjustment와 pose graph optimization
+    - Ceres Solver, g2o, GTSAM의 비교와 선택 기준
