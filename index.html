@@ -3,16 +3,16 @@
 layout: page
 title: 글 목록
 ---
-{% assign all = site.posts | concat: site.data.title_only %}{% assign parts = "실시간 처리,공통 기반,시험과 검증" | split: "," %}
+{% assign all = site.posts | concat: site.data.title_only %}
 <div class="note-index">
 <div class="browse">
 <nav class="note-nav" aria-label="분류">
-{% for part in parts %}<h2>{{ part }}</h2><ul>
-{% for c in site.data.categories %}{% if c.part == part %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}<li><a href="#{{ c.name | slugify }}">{{ c.name }}{% if posted.size > 0 %}<b>{{ posted.size }}</b>{% endif %}</a></li>
-{% endif %}{% endfor %}</ul>{% endfor %}
+<ul>
+{% for c in site.data.categories %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}<li><a href="#{{ c.name | slugify }}">{{ c.name }}{% if posted.size > 0 %}<b>{{ posted.size }}</b>{% endif %}</a></li>
+{% endfor %}</ul>
 </nav>
 <div class="note-cats">
-{% for part in parts %}{% for c in site.data.categories %}{% if c.part == part %}{% assign group = all | where_exp: "p", "p.categories[0] == c.name" %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}
+{% for c in site.data.categories %}{% assign group = all | where_exp: "p", "p.categories[0] == c.name" %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}
 <section class="note-cat" id="{{ c.name | slugify }}">
 <h2>{{ c.name }}</h2>
 <p class="note-count">게시한 글 {{ posted.size }}편, 준비 중인 글 {{ group.size | minus: posted.size }}편(회색)</p>
@@ -25,7 +25,7 @@ title: 글 목록
 {% endfor %}</ul>{% endif %}{% endfor %}</div>
 </div>
 {% endif %}{% endfor %}</section>
-{% endif %}{% endfor %}{% endfor %}
+{% endfor %}
 </div>
 </div>
 </div>

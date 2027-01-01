@@ -235,8 +235,6 @@ article:has(.note-index) > .dynamic-title { display: block !important; margin: 2
 .note-index h2, .note-index h3 { margin: 0 !important; }
 .note-index .browse { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 56px; }
 .note-index .note-nav { position: sticky; top: 1.2rem; align-self: start; }
-.note-index .note-nav h2 { margin: 1.3rem 0 .3rem !important; padding-left: 12px; font-size: .84rem; font-weight: 600; color: var(--text-muted-color); }
-.note-index .note-nav h2:first-child { margin-top: 0 !important; }
 .note-index .note-nav a { display: flex; justify-content: space-between; padding: 6px 12px; border-radius: 4px; font-size: 1rem; color: var(--heading-color); }
 .note-index .note-nav a:hover { background: var(--note-bg); }
 .note-index .note-nav a[aria-current] { background: var(--note-bg); font-weight: 700; color: var(--link-color); }
@@ -256,7 +254,6 @@ article:has(.note-index) > .dynamic-title { display: block !important; margin: 2
 @media (max-width: 849px) {
   .note-index .browse { display: block; }
   .note-index .note-nav { position: static; margin-bottom: 2rem; }
-  .note-index .note-nav h2 { padding-left: 0; }
   .note-index .note-nav ul { display: flex; flex-wrap: wrap; gap: 6px; }
   .note-index .note-nav a { gap: .45rem; background: var(--note-bg); font-size: .95rem; }
   .note-index .note-nav a[aria-current] { background: var(--link-color); color: var(--main-bg); }
