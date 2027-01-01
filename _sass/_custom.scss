@@ -233,26 +233,7 @@ article:has(.note-index) > .dynamic-title { display: block !important; margin: 2
 .note-index li { margin: 0 !important; padding-inline: 0 !important; }
 .note-index ul a { border-bottom: 0 !important; text-decoration: none; }
 .note-index h2, .note-index h3 { margin: 0 !important; }
-.fig-overview { margin: 0 0 3rem; }
-.fig-overview .fig-scroll { overflow-x: auto; }
-.fig-overview svg { display: block; width: 100%; min-width: 860px; height: auto; font-family: var(--sans); }
-.fig-overview .f { fill: none; stroke: var(--text-muted-color); stroke-width: 1; stroke-dasharray: 5 4; }
-.fig-overview .b { fill: var(--main-bg); stroke: var(--heading-color); stroke-width: 1.3; }
-.fig-overview .l { fill: none; stroke: var(--heading-color); stroke-width: 1.2; }
-.fig-overview .d { stroke-dasharray: 5 4; }
-.fig-overview .h { fill: var(--heading-color); }
-.fig-overview text { fill: var(--heading-color); }
-.fig-overview .t, .fig-overview .s { text-anchor: middle; }
-.fig-overview .t { font-size: 16px; font-weight: 650; }
-.fig-overview .s, .fig-overview .e { font-size: 12.5px; }
-.fig-overview .s { fill: var(--text-muted-color); }
-.fig-overview .p { font-size: 14px; font-weight: 650; }
-.fig-overview a:hover .b, .fig-overview a:focus-visible .b { fill: var(--note-bg); stroke: var(--link-color); stroke-width: 2; }
-.fig-overview a[aria-current] .b { stroke: var(--link-color); stroke-width: 2.4; }
-.fig-overview a[aria-current] .t { fill: var(--link-color); }
-.fig-overview figcaption { margin-top: .9rem; font-size: .93rem; line-height: 1.65; text-align: left; color: var(--text-muted-color); }
-.fig-overview figcaption b { color: var(--heading-color); }
-.note-index .browse { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 56px; padding-top: 1.6rem; border-top: 1px solid var(--rule); scroll-margin-top: .5rem; }
+.note-index .browse { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 56px; }
 .note-index .note-nav { position: sticky; top: 1.2rem; align-self: start; }
 .note-index .note-nav h2 { margin: 1.3rem 0 .3rem !important; padding-left: 12px; font-size: .84rem; font-weight: 600; color: var(--text-muted-color); }
 .note-index .note-nav h2:first-child { margin-top: 0 !important; }
@@ -273,7 +254,6 @@ article:has(.note-index) > .dynamic-title { display: block !important; margin: 2
 .note-index .note-sub h4 { margin: .9rem 0 .15rem; font-size: .92rem; font-weight: 700; color: var(--label-color); }
 .note-index .note-sub h4:first-child { margin-top: .25rem; }
 @media (max-width: 849px) {
-  .fig-overview { margin-bottom: 2rem; }
   .note-index .browse { display: block; }
   .note-index .note-nav { position: static; margin-bottom: 2rem; }
   .note-index .note-nav h2 { padding-left: 0; }

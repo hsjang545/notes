@@ -5,8 +5,7 @@ title: 글 목록
 ---
 {% assign all = site.posts | concat: site.data.title_only %}{% assign parts = "실시간 처리,공통 기반,시험과 검증" | split: "," %}
 <div class="note-index">
-{% include fig-overview.html %}
-<div class="browse" id="browse">
+<div class="browse">
 <nav class="note-nav" aria-label="분류">
 {% for part in parts %}<h2>{{ part }}</h2><ul>
 {% for c in site.data.categories %}{% if c.part == part %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}<li><a href="#{{ c.name | slugify }}">{{ c.name }}{% if posted.size > 0 %}<b>{{ posted.size }}</b>{% endif %}</a></li>
@@ -45,7 +44,6 @@ title: 글 목록
       e.preventDefault();
       history.pushState(null, '', a.getAttribute('href'));
       fromHash();
-      if (a.closest('svg')) { document.getElementById('browse').scrollIntoView({ behavior: 'smooth' }); }
     });
   });
   window.addEventListener('popstate', fromHash);
