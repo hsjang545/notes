@@ -148,6 +148,8 @@ ADAS 기능:
   시험 시스템:
     - 실차 시험 장비의 종류와 역할
     - 시험 타깃과 조향·페달 로봇
+  주행시험장:
+    - 국내 자동차 주행시험장(PG)의 시설, 비용, 신청 방법
 법규·표준·NCAP:
   기관과 제도:
     - UNECE WP.29의 조직과 1958·1998 협정
@@ -207,6 +209,18 @@ V&V:
     - 측정 불확도를 고려한 합격 판정
     - 변경 영향 분석과 재시험 범위
     - 시험 보고서와 safety case의 구성
+좌표계와 자세 표현:
+  좌표계:
+    - 자율주행에 사용하는 좌표계의 종류와 선택 기준
+    - Cartesian 좌표계와 polar·cylindrical·spherical 좌표계의 변환
+    - Global 좌표계(WGS 84, ECEF)와 local 좌표계(ENU)의 변환
+  자세와 변환:
+    - 6DoF pose와 transformation matrix
+    - Euler angle과 rotation matrix, gimbal lock
+    - Quaternion을 이용한 3차원 회전 표현
+  경로와 충돌 판단:
+    - Frenet 좌표계를 이용한 경로 표현과 변환
+    - Collision cone과 velocity obstacle을 이용한 충돌 판단
 제어와 상태 추정:
   제어 이론:
     - 라플라스 변환과 transfer function
@@ -226,7 +240,8 @@ V&V:
     - CTRV, CTRA 모델의 상태 방정식과 Jacobian
     - IMM을 이용한 Motion 모델의 결합
   상태 추정:
-    - KF, EKF, UKF의 비교와 선택 기준
+    - KF, EKF, UKF, particle filter의 비교와 선택 기준
     - 칼만 필터(KF)의 유도와 noise 공분산 설정
     - 확장 칼만 필터(EKF)의 선형화와 적용
     - 무향 칼만 필터(UKF)의 sigma point와 적용
+    - Particle filter의 resampling과 적용
