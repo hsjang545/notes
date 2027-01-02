@@ -599,7 +599,6 @@ V&V:
     - Linear programming과 integer programming
 SW 최적화:
   성능 측정과 이론:
-    - 성능 측정 방법과 benchmark 작성
     - perf와 flame graph를 이용한 병목 분석
     - Amdahl과 Gustafson 법칙을 이용한 병렬 처리의 한계 계산
     - Roofline 모델을 이용한 연산과 메모리 병목의 구분
