@@ -81,7 +81,6 @@ E2E·VLA:
     - Diffusion 모델을 이용한 trajectory 생성
     - World model의 원리와 E2E 학습 적용
   VLA 모델:
-    - VLA 모델의 구조와 구성 요소
     - VLA 모델의 action 출력 방식 비교
     - 자율주행 VLA 모델의 종류와 비교
     - VLA 모델의 chain-of-thought reasoning과 한계
