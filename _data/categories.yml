@@ -25,10 +25,16 @@
 - name: 차량 시스템
   sub: [차량 구조, 제어기(ECU), E/E 구조와 SDV, 차량 신호]
 - name: 임베디드 SW
-  sub: [MCU와 개발 환경, 운영체제 기초, RTOS, 임베디드 리눅스, 부팅과 가상화, AUTOSAR 개요, AUTOSAR Classic, AUTOSAR Adaptive]
+  sub: [MCU와 개발 환경, 운영체제 기초, RTOS, 임베디드 리눅스, 부팅과 가상화]
+- name: AUTOSAR·OSEK
+  sub: [AUTOSAR 개요, OSEK, AUTOSAR Classic, AUTOSAR Adaptive]
+- name: FPGA·HDL
+  sub: [FPGA 기초, HDL 설계, 타이밍과 검증, FPGA 응용]
 - name: 통신
   sub: [통신 기초, 아날로그 통신, 디지털 통신, 이동통신, 근거리 무선 통신, 차량용 통신, 미들웨어, 센서 인터페이스]
   group: [부호화와 pulse 전송, 디지털 변조, 수신과 동기, 채널 부호, 대역 확산과 다중 접속, 내부 네트워크, 진단과 계측, V2X와 외부 통신]
+- name: RF 통신
+  sub: [RF 이론, RF 설계, 안테나 설계, RF 측정과 인증]
 - name: ROS 2
   sub: [DDS와 시간, rosbag2]
 - name: 시간 동기화

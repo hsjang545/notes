@@ -138,14 +138,22 @@ E2E·VLA:
     - Flash bootloader와 A/B 업데이트의 구조
     - 차량용 hypervisor의 종류와 선택 기준
     - Multicore 제어기의 SMP와 AMP 비교
+AUTOSAR·OSEK:
   AUTOSAR 개요:
     - AUTOSAR Classic Platform과 Adaptive Platform의 비교
     - ARXML과 AUTOSAR 개발 절차
     - AUTOSAR 개발 도구와 상용 BSW의 종류
+  OSEK:
+    - OSEK/VDX의 구성과 ISO 17356 표준
+    - OSEK OS의 task 상태와 conformance class
+    - OSEK OS의 resource와 priority ceiling protocol
+    - OSEK OS의 event, counter, alarm과 interrupt 처리
+    - OIL을 이용한 OSEK OS 설정
+    - OSEK COM과 NM의 구조와 AUTOSAR 통신 stack과의 비교
   AUTOSAR Classic:
     - AUTOSAR Classic의 계층 구조와 BSW
     - AUTOSAR SWC와 RTE의 구조
-    - OSEK와 AUTOSAR OS의 task와 scalability class
+    - AUTOSAR OS의 scalability class와 OSEK OS의 차이
     - AUTOSAR MCAL과 complex device driver
     - AUTOSAR mode management EcuM과 BswM
     - AUTOSAR 통신 stack과 PDU의 구조
@@ -157,6 +165,35 @@ E2E·VLA:
     - AUTOSAR Adaptive의 execution management와 state management
     - AUTOSAR Adaptive의 UCM과 SW 업데이트
     - AUTOSAR Adaptive와 ROS 2의 비교
+FPGA·HDL:
+  FPGA 기초:
+    - FPGA, MCU, GPU, ASIC의 비교와 선택 기준
+    - FPGA의 내부 구조 LUT, flip-flop, BRAM, DSP block
+    - FPGA 개발 절차와 합성, 배치, 배선
+    - FPGA와 SoC FPGA의 종류와 선정 방법
+  HDL 설계:
+    - HDL의 개념과 Verilog, SystemVerilog, VHDL의 비교
+    - Verilog의 기본 문법과 회로 작성 방법
+    - VHDL의 기본 문법과 회로 작성 방법
+    - Blocking과 non-blocking 할당의 차이
+    - FSM의 설계 방법과 상태 부호화
+    - FIFO와 메모리의 HDL 설계
+    - HLS와 HDL 설계의 비교와 선택 기준
+  타이밍과 검증:
+    - Setup time과 hold time, static timing analysis
+    - Clock domain crossing과 metastability의 처리
+    - 동기 reset과 비동기 reset의 비교와 선택 기준
+    - Pipeline과 병렬화를 이용한 처리 속도 향상
+    - Testbench 작성과 HDL simulation 방법
+    - SystemVerilog assertion과 UVM을 이용한 검증
+    - 내장 logic analyzer를 이용한 FPGA 디버깅
+  FPGA 응용:
+    - AXI4, AXI4-Lite, AXI4-Stream의 비교와 선택 기준
+    - UART, SPI, I2C의 HDL 구현
+    - FPGA를 이용한 카메라 영상 수신과 전처리
+    - FIR 필터와 FFT의 FPGA 구현
+    - FPGA를 이용한 센서 trigger와 timestamp 생성
+    - FPGA를 이용한 신경망 추론의 구조와 한계
 통신:
   통신 기초:
     - 통신 시스템의 구성과 아날로그·디지털 통신의 비교
@@ -243,6 +280,35 @@ E2E·VLA:
     - 이더넷 센서 데이터의 UDP 수신과 패킷 손실
     - 카메라 인터페이스 GMSL, FPD-Link, MIPI CSI-2의 비교
     - 시리얼 통신 UART, RS-232, SPI, I2C의 비교
+RF 통신:
+  RF 이론:
+    - RF 회로와 저주파 회로의 차이
+    - 전송선로의 특성 임피던스와 반사
+    - S-parameter와 VSWR, return loss의 관계
+    - Smith chart를 이용한 impedance matching
+    - Noise figure의 cascade 계산
+    - P1dB와 IP3를 이용한 선형성과 dynamic range 계산
+    - 지면 반사와 Fresnel zone이 전파에 미치는 영향
+  RF 설계:
+    - RF 송수신기의 구조와 사양 분배
+    - LNA와 PA의 설계 기준
+    - Mixer와 주파수 합성기의 선정 기준
+    - RF 필터 LC, SAW, BAW, cavity의 비교와 선택 기준
+    - RF PCB의 배선과 기판 재료 선택
+    - RF 모듈과 직접 설계의 비교와 선택 기준
+    - SDR의 구조와 GNU Radio를 이용한 송수신 시험
+  안테나 설계:
+    - Dipole, monopole, patch, PIFA 안테나의 비교와 선택 기준
+    - 안테나 matching과 ground, 외장의 영향
+    - Array 안테나의 beam 형성과 grating lobe
+    - 차량용 안테나의 배치와 상호 간섭
+    - 차량용 레이더 안테나와 MIMO virtual array
+  RF 측정과 인증:
+    - VNA를 이용한 S-parameter 측정과 교정
+    - Spectrum analyzer의 설정과 신호 측정
+    - EVM, ACLR, 수신 감도의 측정
+    - 안테나 성능과 OTA 시험
+    - 무선 기기의 전파 인증과 EMC 시험의 차이
 ROS 2:
   DDS와 시간:
     - ROS 2의 시간 처리와 message_filters
