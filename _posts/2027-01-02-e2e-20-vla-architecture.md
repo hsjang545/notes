@@ -263,7 +263,7 @@ y_{i+1}&=y_i\\
 \end{aligned}
 $$
 
-$$v$$는 속도, $$\theta$$는 yaw angle, $$x$$와 $$y$$는 위치, $$\Delta T$$는 시간 간격으로 0.1초다. 첨자 $$i$$는 시각의 순서다. $$\tfrac{1}{2}\kappa_i a_i\,\Delta T^2$$ 항은 yaw rate $$\kappa v$$를 속도가 변하는 구간에서 적분하여 생긴다. Curvature와 steering angle의 관계는 kinematic bicycle 모델로 구할 수 있다 ([Kinematic Bicycle 모델의 운동방정식과 유효 범위]({% post_url 2026-12-26-vdyn-02-kinematic-bicycle %})).
+$$v$$는 속도, $$\theta$$는 yaw angle, $$x$$와 $$y$$는 위치, $$\Delta T$$는 시간 간격으로 0.1초다. 첨자 $$i$$는 시각의 순서다. $$\tfrac{1}{2}\kappa_i a_i\,\Delta T^2$$ 항은 yaw rate $$\kappa v$$를 속도가 변하는 구간에서 적분하여 생긴다. Curvature와 steering angle의 관계는 kinematic bicycle 모델로 구할 수 있다.
 
 **가속도와 curvature로 출력하는 방법을 권장한다.** 위치를 시각마다 따로 예측하면 이웃한 점이 들쭉날쭉할 수 있다. 가속도와 curvature를 적분하면 위치와 방향이 현재 상태에서 끊기지 않고 이어진다. Alpamayo-R1의 저자들도 waypoint를 직접 학습하면 센서 noise에 민감했다고 설명했다.
 
