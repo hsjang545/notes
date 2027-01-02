@@ -219,7 +219,7 @@ html:not([data-bs-theme="dark"]) #sidebar #mode-toggle i[data-theme-mode="light"
 #search input::placeholder { color: var(--on-asphalt-muted) !important; opacity: 1; }
 @media (min-width: 1200px) { #main-wrapper main, #main-wrapper #tail-wrapper { margin-left: -24px; } }
 
-/* 첫 화면의 글 목록(index.html). 왼쪽에서 분류를 고르면 오른쪽에 그 분류의 글만 나온다. 오른쪽 패널 없이 전체 폭을 쓴다. */
+/* 첫 화면의 글 목록(index.html). 맨 왼쪽에서 묶음을, 그 옆에서 분류를 고르면 오른쪽에 그 분류의 글만 나온다. 오른쪽 패널 없이 전체 폭을 쓴다. */
 #main-wrapper .row:has(.note-index) #panel-wrapper { display: none; }
 #main-wrapper .row:has(.note-index) main { flex: 0 0 100%; width: 100%; max-width: 100%; margin-left: 0; }
 @media (min-width: 850px) {
@@ -233,12 +233,16 @@ article:has(.note-index) > .dynamic-title { display: block !important; margin: 2
 .note-index li { margin: 0 !important; padding-inline: 0 !important; }
 .note-index ul a { border-bottom: 0 !important; text-decoration: none; }
 .note-index h2, .note-index h3 { margin: 0 !important; }
-.note-index .browse { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 0 56px; }
-.note-index .note-nav { position: sticky; top: 1.2rem; align-self: start; }
-.note-index .note-nav a { display: flex; justify-content: space-between; padding: 6px 12px; border-radius: 4px; font-size: 1rem; color: var(--heading-color); }
-.note-index .note-nav a:hover { background: var(--note-bg); }
+.note-index .browse { display: grid; grid-template-columns: 148px 200px minmax(0, 1fr); gap: 0 20px; }
+.note-index .note-cats { padding-left: 24px; }
+.note-index .note-parts, .note-index .note-nav { position: sticky; top: 1.2rem; align-self: start; }
+.note-index .note-nav ul[hidden] { display: none; }
+.note-index .note-parts a, .note-index .note-nav a { display: flex; justify-content: space-between; padding: 6px 12px; border-radius: 4px; font-size: 1rem; color: var(--heading-color); }
+.note-index .note-parts a:hover, .note-index .note-nav a:hover { background: var(--note-bg); }
 .note-index .note-nav a[aria-current] { background: var(--note-bg); font-weight: 700; color: var(--link-color); }
-.note-index .note-nav b { font-weight: 600; color: var(--link-color); font-variant-numeric: tabular-nums; }
+.note-index .note-parts a[aria-current] { background: var(--asphalt); font-weight: 700; color: var(--paint-white); }
+.note-index .note-parts a[aria-current] b { color: var(--paint-yellow); }
+.note-index .note-parts b, .note-index .note-nav b { font-weight: 600; color: var(--link-color); font-variant-numeric: tabular-nums; }
 .note-index .note-cat { padding-bottom: 3rem; }
 .note-index .note-cat[hidden] { display: none; }
 .note-index .note-cats { min-height: 42rem; }
@@ -251,14 +255,22 @@ article:has(.note-index) > .dynamic-title { display: block !important; margin: 2
 .note-index .note-sub li a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .note-index .note-sub h4 { margin: .9rem 0 .15rem; font-size: .92rem; font-weight: 700; color: var(--label-color); }
 .note-index .note-sub h4:first-child { margin-top: .25rem; }
+@media (min-width: 850px) and (max-width: 1099px) {
+  .note-index .browse { grid-template-columns: 200px minmax(0, 1fr); }
+  .note-index .note-parts { position: static; grid-column: 1 / -1; margin-bottom: 1.4rem; }
+  .note-index .note-parts ul { display: flex; flex-wrap: wrap; gap: 6px; }
+  .note-index .note-parts a { gap: .45rem; }
+}
 @media (max-width: 849px) {
   .note-index .browse { display: block; }
-  .note-index .note-nav { position: static; margin-bottom: 2rem; }
-  .note-index .note-nav ul { display: flex; flex-wrap: wrap; gap: 6px; }
-  .note-index .note-nav a { gap: .45rem; background: var(--note-bg); font-size: .95rem; }
+  .note-index .note-parts, .note-index .note-nav { position: static; margin-bottom: 2rem; }
+  .note-index .note-parts { margin-bottom: .8rem; padding-bottom: .8rem; border-bottom: 1px solid var(--rule); }
+  .note-index .note-parts ul, .note-index .note-nav ul:not([hidden]) { display: flex; flex-wrap: wrap; gap: 6px; }
+  .note-index .note-parts a, .note-index .note-nav a { gap: .45rem; font-size: .95rem; }
+  .note-index .note-nav a { background: var(--note-bg); }
   .note-index .note-nav a[aria-current] { background: var(--link-color); color: var(--main-bg); }
   .note-index .note-nav a[aria-current] b { color: inherit; }
-  .note-index .note-cats { min-height: 0; }
+  .note-index .note-cats { min-height: 0; padding-left: 0; }
   .note-index .note-sub { display: block; }
   .note-index .note-sub h3 { padding: 0 0 .3rem; }
 }

@@ -6,14 +6,19 @@ title: 글 목록
 {% assign all = site.posts | concat: site.data.title_only %}
 <div class="note-index">
 <div class="browse">
-<nav class="note-nav" aria-label="분류">
+{% assign parts = site.data.categories | map: "part" | uniq %}<nav class="note-parts" aria-label="묶음">
 <ul>
-{% for c in site.data.categories %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}<li><a href="#{{ c.name | slugify }}">{{ c.name }}{% if posted.size > 0 %}<b>{{ posted.size }}</b>{% endif %}</a></li>
+{% for part in parts %}{% assign cats = site.data.categories | where: "part", part %}{% assign n = 0 %}{% for c in cats %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}{% assign n = n | plus: posted.size %}{% endfor %}<li><a href="#{{ cats[0].name | slugify }}" data-part="{{ part }}">{{ part }}{% if n > 0 %}<b>{{ n }}</b>{% endif %}</a></li>
 {% endfor %}</ul>
 </nav>
+<nav class="note-nav" aria-label="분류">
+{% for part in parts %}{% assign cats = site.data.categories | where: "part", part %}<ul data-part="{{ part }}" aria-label="{{ part }}">
+{% for c in cats %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}<li><a href="#{{ c.name | slugify }}">{{ c.name }}{% if posted.size > 0 %}<b>{{ posted.size }}</b>{% endif %}</a></li>
+{% endfor %}</ul>
+{% endfor %}</nav>
 <div class="note-cats">
 {% for c in site.data.categories %}{% assign group = all | where_exp: "p", "p.categories[0] == c.name" %}{% assign posted = site.posts | where_exp: "p", "p.categories[0] == c.name" %}
-<section class="note-cat" id="{{ c.name | slugify }}">
+<section class="note-cat" id="{{ c.name | slugify }}" data-part="{{ c.part }}">
 <h2>{{ c.name }}</h2>
 <p class="note-count">게시한 글 {{ posted.size }}편, 준비 중인 글 {{ group.size | minus: posted.size }}편(회색)</p>
 {% for s in c.sub %}{% assign items = group | where_exp: "p", "p.categories[1] == s" | sort: "path" %}{% if items.size > 0 %}<div class="note-sub">
@@ -30,13 +35,16 @@ title: 글 목록
 </div>
 </div>
 <script>
-/* 고른 분류 하나만 보인다. 스크립트가 꺼져 있으면 모든 분류가 이어서 나온다. */
+/* 고른 분류 하나와, 그 분류가 속한 묶음의 분류 이름만 보인다. 스크립트가 꺼져 있으면 모든 분류가 이어서 나온다. */
 (function () {
-  var root = document.querySelector('.note-index'), cats = Array.from(root.querySelectorAll('.note-cat')), links = Array.from(root.querySelectorAll('a[href^="#"]'));
+  var root = document.querySelector('.note-index'), cats = Array.from(root.querySelectorAll('.note-cat')), links = Array.from(root.querySelectorAll('a[href^="#"]')),
+    lists = Array.from(root.querySelectorAll('.note-nav ul'));
+  function mark(a, on) { if (on) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); } }
   function show(id) {
     var cur = cats.find(function (c) { return c.id === id; }) || cats[0];
     cats.forEach(function (c) { c.hidden = c !== cur; });
-    links.forEach(function (a) { if (decodeURIComponent(a.getAttribute('href').slice(1)) === cur.id) { a.setAttribute('aria-current', 'true'); } else { a.removeAttribute('aria-current'); } });
+    lists.forEach(function (u) { u.hidden = u.dataset.part !== cur.dataset.part; });
+    links.forEach(function (a) { mark(a, a.dataset.part ? a.dataset.part === cur.dataset.part : decodeURIComponent(a.getAttribute('href').slice(1)) === cur.id); });
   }
   function fromHash() { show(decodeURIComponent(location.hash.slice(1))); }
   links.forEach(function (a) {

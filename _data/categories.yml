@@ -1,57 +1,84 @@
 # 첫 화면 글 목록의 분류 순서. 글 front matter의 categories: [대분류, 소분류]와 이름이 같아야 한다.
 # 소분류 이름은 전체에서 겹치면 안 된다(테마가 이름으로 페이지를 만든다).
+# part는 첫 화면의 맨 왼쪽 묶음이다. 같은 part끼리 이어서 적는다. 글 front matter에는 쓰지 않는다.
 - name: 센서
+  part: 센서·데이터
   sub: [센서 개요와 선정, 카메라, 레이더, 라이다, GNSS·IMU, 센서 퓨전]
   group: [구조와 선정, 신호 처리와 데이터, 캘리브레이션, 3D 비전]
+- name: 좌표계와 Pose
+  part: 센서·데이터
+  sub: [좌표계, Pose와 변환, 센서 캘리브레이션과 검증, 경로와 충돌 판단]
+- name: 시간 동기화
+  part: 센서·데이터
+  sub: [동기화 기초, NTP·PTP·PPS, 센서 timestamp, 동기화 점검]
+- name: 데이터 취득
+  part: 센서·데이터
+  sub: [취득 시스템 구성, 녹화와 운용, 데이터 점검과 후처리]
 - name: 인지
+  part: 자율주행·ADAS
   sub: [인지 개요, 객체 검출, 객체 추적과 예측, 차선과 영역 인식, 신호등과 표지 인식, BEV와 occupancy, 센서 퓨전 인지, 인지 성능 평가와 탑재]
 - name: E2E·VLA
+  part: 자율주행·ADAS
   sub: [E2E 개요, 주행 policy 학습, VLA 모델, 학습 데이터와 평가, 차량 적용과 안전]
 - name: ADAS 기능
+  part: 자율주행·ADAS
   sub: [기능 개요, 종방향 기능, 횡방향 기능, 주행 보조와 주차, 기능 통합]
 - name: 인캐빈 모니터링
+  part: 자율주행·ADAS
   sub: [인캐빈 센서, 탑승자 pose와 이동량]
+- name: 차량 시스템
+  part: 차량·제어
+  sub: [차량 구조, 제어기(ECU), E/E 구조와 SDV, 차량 신호]
 - name: 차량 동역학
+  part: 차량·제어
   sub: [모델 개요, 타이어 모델, Vehicle 모델, Roll과 승차감, 추정과 제어]
   group: [Bicycle 모델, Multi-DoF 모델, 트레일러 모델]
-- name: 신호처리
-  sub: [신호와 시스템, 푸리에 해석, 필터 설계, 랜덤 프로세스]
 - name: 제어와 상태 추정
+  part: 차량·제어
   sub: [제어 이론, 제어기, Motion 모델, 상태 추정]
-- name: 자료구조와 알고리즘
-  sub: [자료구조, 기본 알고리즘, Graph 알고리즘, 경로 탐색 알고리즘, 수치 최적화]
-- name: SW 최적화
-  sub: [성능 측정과 이론, 메모리 최적화, 연산 최적화, 병렬 처리, 비동기 입출력과 library]
-- name: 차량 시스템
-  sub: [차량 구조, 제어기(ECU), E/E 구조와 SDV, 차량 신호]
-- name: 회로이론
-  sub: [회로 해석 기초, 과도 응답, 교류 회로와 주파수 응답, 회로망 해석, 교류 전력과 변압기, 회로 simulation]
-- name: 전자회로
-  sub: [소자와 부품, 트랜지스터 증폭 회로, Op-amp와 센서 신호 회로, 발진과 데이터 변환 회로, 디지털 회로, 전원 회로, 전력 소자와 모터 구동, PCB와 EMC, 측정과 고장 분석]
-- name: 반도체 공학
-  sub: [반도체 물성, 접합과 소자 구조, 센서용 반도체, 메모리와 연산 반도체, 제조와 package, 신뢰성과 차량용 기준]
-- name: 임베디드 SW
-  sub: [MCU와 개발 환경, 운영체제 기초, RTOS, 임베디드 리눅스, 부팅과 가상화]
-- name: AUTOSAR·OSEK
-  sub: [AUTOSAR 개요, OSEK, AUTOSAR Classic, AUTOSAR Adaptive]
-- name: FPGA·HDL
-  sub: [FPGA 기초, HDL 설계, 타이밍과 검증, FPGA 응용]
+- name: 신호처리
+  part: 신호·통신
+  sub: [신호와 시스템, 푸리에 해석, 필터 설계, 랜덤 프로세스]
 - name: 통신
+  part: 신호·통신
   sub: [통신 기초, 아날로그 통신, 디지털 통신, 이동통신, 근거리 무선 통신, 차량용 통신, 미들웨어, 센서 인터페이스]
   group: [부호화와 pulse 전송, 디지털 변조, 수신과 동기, 채널 부호, 대역 확산과 다중 접속, 내부 네트워크, 진단과 계측, V2X와 외부 통신]
 - name: RF 통신
+  part: 신호·통신
   sub: [RF 이론, RF 설계, 안테나 설계, RF 측정과 인증]
+- name: 자료구조와 알고리즘
+  part: 소프트웨어
+  sub: [자료구조, 기본 알고리즘, Graph 알고리즘, 경로 탐색 알고리즘, 수치 최적화]
+- name: SW 최적화
+  part: 소프트웨어
+  sub: [성능 측정과 이론, 메모리 최적화, 연산 최적화, 병렬 처리, 비동기 입출력과 library]
 - name: ROS 2
+  part: 소프트웨어
   sub: [DDS와 시간, rosbag2]
-- name: 시간 동기화
-  sub: [동기화 기초, NTP·PTP·PPS, 센서 timestamp, 동기화 점검]
-- name: 좌표계와 Pose
-  sub: [좌표계, Pose와 변환, 센서 캘리브레이션과 검증, 경로와 충돌 판단]
-- name: 데이터 취득
-  sub: [취득 시스템 구성, 녹화와 운용, 데이터 점검과 후처리]
-- name: 장비 및 SW
-  sub: [OxTS, Continental, Analog Devices, Vector, Kvaser, dSPACE, NVIDIA, Dewesoft, 주행 시뮬레이터, 시험 장비, 주행시험장]
+- name: 임베디드 SW
+  part: 소프트웨어
+  sub: [MCU와 개발 환경, 운영체제 기초, RTOS, 임베디드 리눅스, 부팅과 가상화]
+- name: AUTOSAR·OSEK
+  part: 소프트웨어
+  sub: [AUTOSAR 개요, OSEK, AUTOSAR Classic, AUTOSAR Adaptive]
+- name: 회로이론
+  part: 전자·반도체
+  sub: [회로 해석 기초, 과도 응답, 교류 회로와 주파수 응답, 회로망 해석, 교류 전력과 변압기, 회로 simulation]
+- name: 전자회로
+  part: 전자·반도체
+  sub: [소자와 부품, 트랜지스터 증폭 회로, Op-amp와 센서 신호 회로, 발진과 데이터 변환 회로, 디지털 회로, 전원 회로, 전력 소자와 모터 구동, PCB와 EMC, 측정과 고장 분석]
+- name: 반도체 공학
+  part: 전자·반도체
+  sub: [반도체 물성, 접합과 소자 구조, 센서용 반도체, 메모리와 연산 반도체, 제조와 package, 신뢰성과 차량용 기준]
+- name: FPGA·HDL
+  part: 전자·반도체
+  sub: [FPGA 기초, HDL 설계, 타이밍과 검증, FPGA 응용]
 - name: 법규·표준·NCAP
+  part: 시험·평가
   sub: [기관과 제도, 법규와 인증, 충돌안전 기준, 안전 표준, NCAP, 기능별 평가 기준]
 - name: V&V
+  part: 시험·평가
   sub: [검증 체계와 추적성, 시험 설계, 시험 수행과 판정]
+- name: 장비 및 SW
+  part: 시험·평가
+  sub: [OxTS, Continental, Analog Devices, Vector, Kvaser, dSPACE, NVIDIA, Dewesoft, 주행 시뮬레이터, 시험 장비, 주행시험장]
