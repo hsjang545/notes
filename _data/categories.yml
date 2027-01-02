@@ -50,7 +50,7 @@
 - name: 데이터 취득
   sub: [취득 시스템 구성, 녹화와 운용, 데이터 점검과 후처리]
 - name: 장비 및 SW
-  sub: [OxTS, Continental, Analog Devices, Vector, dSPACE, NVIDIA, Dewesoft, 주행 시뮬레이터, 시험 장비, 주행시험장]
+  sub: [OxTS, Continental, Analog Devices, Vector, Kvaser, dSPACE, NVIDIA, Dewesoft, 주행 시뮬레이터, 시험 장비, 주행시험장]
 - name: 법규·표준·NCAP
   sub: [기관과 제도, 법규와 인증, 충돌안전 기준, 안전 표준, NCAP, 기능별 평가 기준]
 - name: V&V

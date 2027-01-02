@@ -548,6 +548,12 @@ ADAS 기능:
     - CANalyzer의 구성과 사용 방법
     - CANape를 이용한 ECU measurement와 calibration
     - Vector VN1610, VN1630A, VN1640A, VN1670의 비교와 선택 기준
+  Kvaser:
+    - Kvaser의 제품군과 용도
+    - Kvaser Leaf, U100, USBcan, Hybrid의 비교와 선택 기준
+    - Kvaser Memorator를 이용한 CAN 데이터 기록
+    - Kvaser CanKing의 구성과 사용 방법
+    - 리눅스용 Kvaser 드라이버 SocketCAN과 CANlib의 비교와 설정
   dSPACE:
     - dSPACE의 제품군과 용도
     - MicroAutoBox III를 이용한 rapid control prototyping
