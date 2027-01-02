@@ -58,7 +58,6 @@
     - 교통 표지 검출과 분류 방법 비교
   BEV와 occupancy:
     - 다중 카메라 BEV 변환의 원리와 방법 비교
-    - Occupancy grid map의 원리와 갱신 방법
     - 3D occupancy prediction의 원리와 방법 비교
     - Online HD map 생성의 원리와 방법 비교
   센서 퓨전 인지:
