@@ -528,3 +528,42 @@ V&V:
     - Constraint가 있는 최적화와 QP
     - Bundle adjustment와 pose graph optimization
     - Ceres Solver, g2o, GTSAM의 비교와 선택 기준
+    - Convex 최적화와 최적성 조건
+    - Quasi-Newton과 conjugate gradient 방법
+    - SGD, Momentum, Adam의 비교와 선택 기준
+    - Genetic algorithm, PSO, simulated annealing, Bayesian optimization의 비교
+    - Linear programming과 integer programming
+SW 최적화:
+  성능 측정과 이론:
+    - 성능 측정 방법과 benchmark 작성
+    - perf와 flame graph를 이용한 병목 분석
+    - Amdahl과 Gustafson 법칙을 이용한 병렬 처리의 한계 계산
+    - Roofline 모델을 이용한 연산과 메모리 병목의 구분
+    - Queue 길이와 지연의 관계, Little의 법칙
+  메모리 최적화:
+    - Cache hit를 높이는 접근 순서와 loop blocking
+    - AoS와 SoA 데이터 배치의 비교와 선택 기준
+    - Page fault와 TLB miss의 측정과 감소 방법
+    - 동적 할당의 비용과 memory pool
+    - 복사를 줄이는 방법과 zero-copy
+  연산 최적화:
+    - 컴파일러 최적화 옵션의 비교와 선택 기준
+    - Shift 연산을 이용한 곱셈과 나눗셈
+    - Branch prediction과 분기 제거
+    - SIMD의 원리와 자동 벡터화
+    - 행렬 곱셈 알고리즘과 최적화 방법
+    - Eigen, OpenBLAS, oneMKL의 비교와 선택 기준
+    - GPU 연산의 적합한 조건과 CUDA 기초
+  병렬 처리:
+    - Multi-process와 multi-thread의 비교와 선택 기준
+    - Thread pool과 작업 분할 방법
+    - False sharing과 lock 경합의 측정과 감소 방법
+    - Atomic과 memory order를 이용한 lock-free queue
+    - Python의 GIL과 multiprocessing, free-threading의 비교
+    - 센서 처리 pipeline의 병렬화와 지연
+  비동기 입출력과 library:
+    - Blocking, non-blocking, 비동기 입출력의 비교
+    - Asio를 이용한 비동기 UDP와 timer 처리
+    - spdlog의 동기와 비동기 로그 비교
+    - TurboJPEG을 이용한 영상 압축과 해제
+    - LZ4, Zstd, JPEG의 압축 속도와 압축률 비교
