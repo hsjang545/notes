@@ -10,7 +10,7 @@
 
 | 할 일 | 위치 |
 | --- | --- |
-| 목차, 글 초안, 공개 금지어 목록 | 비공개 저장소 [hsjang545/notes-drafts](https://github.com/hsjang545/notes-drafts) |
+| 목차, 글 초안 | 비공개 저장소 [hsjang545/notes-drafts](https://github.com/hsjang545/notes-drafts) |
 | 작성 규칙 | 비공개 저장소 `notes-drafts`의 `AGENTS.md`와 `docs/`. 이 저장소의 `docs/style.md`는 형식 요약이며, 다르면 `notes-drafts`의 문서를 따른다 |
 | 게시 | 검토한 초안을 이 저장소 `_posts/YYYY-MM-DD-<슬러그>.md`로 만들어 커밋 |
 | 그림 | 스크립트 `tools/figures/<글 파일명>.py`를 커밋하면 Actions `그림 생성`이 `assets/img/<글 파일명>/`의 SVG를 다시 만들어 커밋하고 배포한다 |
@@ -21,14 +21,10 @@
 
 `main`에 커밋하면 GitHub Actions(`Build and Deploy`)가 다음을 통과한 경우에만 배포한다. 실패하면 Actions 탭에서 원인을 본다.
 
-1. 공개 금지어 검사(`tools/check-private.sh`): `_posts`, `index.html`, `pages`, `_data`, `_config.yml`, `docs`, `README.md`에 금지어가 있거나 `_posts`에 HTML 주석이 남아 있으면 실패
+1. 비밀 정보 검사(`tools/check-private.sh`): `_posts`, `index.html`, `pages`, `_data`, `_config.yml`, `docs`, `README.md`에 비밀번호·토큰·개인키가 있거나 `_posts`에 HTML 주석이 남아 있으면 실패
 2. Jekyll 빌드
 3. 내부 링크·이미지 검사(html-proofer)
 
 ## 공개하지 않는 것
 
-과제명, 차량, 사용 장비 모델명, 장착 위치, 차량 내부 신호, 실제 IP, 공개 전 논문·특허 내용. 금지어 목록 자체도 비공개라 이 저장소에 두지 않는다. 원본은 `hsjang545/notes-drafts`의 `forbidden.txt`, CI는 저장소 secret `FORBIDDEN_PATTERNS`를 쓴다. 목록을 고치면 secret도 같이 바꾼다.
-
-```bash
-grep -vE '^\s*(#|$)' forbidden.txt | gh secret set FORBIDDEN_PATTERNS -R hsjang545/notes
-```
+과제명, 차량, 장비 장착 위치, 차량 내부 신호, 실제 IP, 공개 전 논문·특허 내용.

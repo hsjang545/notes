@@ -26,6 +26,10 @@
   sub: [차량 구조, 제어기(ECU), E/E 구조와 SDV, 차량 신호]
 - name: 회로이론
   sub: [회로 해석 기초, 과도 응답, 교류 회로와 주파수 응답, 회로망 해석, 교류 전력과 변압기, 회로 simulation]
+- name: 전자회로
+  sub: [소자와 부품, 트랜지스터 증폭 회로, Op-amp와 센서 신호 회로, 발진과 데이터 변환 회로, 디지털 회로, 전원 회로, 전력 소자와 모터 구동, PCB와 EMC, 측정과 고장 분석]
+- name: 반도체 공학
+  sub: [반도체 물성, 접합과 소자 구조, 센서용 반도체, 메모리와 연산 반도체, 제조와 package, 신뢰성과 차량용 기준]
 - name: 임베디드 SW
   sub: [MCU와 개발 환경, 운영체제 기초, RTOS, 임베디드 리눅스, 부팅과 가상화]
 - name: AUTOSAR·OSEK
@@ -46,7 +50,7 @@
 - name: 데이터 취득
   sub: [취득 시스템 구성, 녹화와 운용, 데이터 점검과 후처리]
 - name: 장비 및 SW
-  sub: [개요와 선정, OxTS, Continental, Analog Devices, Vector, dSPACE, NVIDIA, Dewesoft, 주행 시뮬레이터, 시험 장비, 주행시험장]
+  sub: [OxTS, Continental, Analog Devices, Vector, dSPACE, NVIDIA, Dewesoft, 주행 시뮬레이터, 시험 장비, 주행시험장]
 - name: 법규·표준·NCAP
   sub: [기관과 제도, 법규와 인증, 충돌안전 기준, 안전 표준, NCAP, 기능별 평가 기준]
 - name: V&V

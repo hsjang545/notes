@@ -135,6 +135,125 @@ E2E·VLA:
   회로 simulation:
     - SPICE의 직류, 교류, 과도 해석 방법
     - SPICE 부품 모델과 수렴 오류의 해결
+전자회로:
+  소자와 부품:
+    - 전자회로의 종류와 설계 절차
+    - 저항, capacitor, inductor의 실제 특성과 선정
+    - 정류, Schottky, Zener, TVS 다이오드의 비교와 선택 기준
+    - 다이오드를 이용한 정류, clipper, clamper 회로
+    - BJT의 동작 영역과 bias 회로
+    - MOSFET의 동작 영역과 특성 곡선
+    - BJT와 MOSFET의 비교와 선택 기준
+    - 반도체 소자의 datasheet 해석 방법
+    - 전자 부품의 발열 계산과 방열 설계
+  트랜지스터 증폭 회로:
+    - BJT와 MOSFET 증폭 회로의 비교
+    - Current mirror와 차동쌍의 원리
+    - 다단 증폭기와 cascode 회로의 구조
+    - 증폭기의 주파수 응답과 Miller 효과
+    - 피드백 증폭기의 네 가지 구조와 특성 비교
+    - 출력단 class A, B, AB, D의 비교와 선택 기준
+  Op-amp와 센서 신호 회로:
+    - Op-amp의 기본 회로와 실제 특성
+    - Op-amp를 이용한 가산, 적분, 미분, 정밀 정류 회로
+    - Op-amp 피드백 회로의 안정성과 위상 보상
+    - 차동 증폭기와 계측 증폭기의 비교와 선택 기준
+    - 회로 noise의 종류와 계산
+    - Active 필터와 anti-aliasing 필터의 설계
+    - Photodiode용 transimpedance amplifier의 설계
+    - 압전 센서와 4-20 mA 센서의 신호 회로
+    - Comparator와 Schmitt trigger의 원리
+  발진과 데이터 변환 회로:
+    - RC, LC, ring 발진 회로의 비교
+    - Multivibrator와 555 timer 회로
+    - Crystal과 oscillator를 이용한 clock 회로
+    - Sample-and-hold와 analog multiplexer의 원리
+    - SAR, sigma-delta, pipeline ADC의 비교와 선택 기준
+    - R-2R DAC와 PWM DAC의 비교와 선택 기준
+  디지털 회로:
+    - CMOS logic gate의 구조와 소비 전력
+    - 조합 회로와 순차 회로의 비교
+    - Logic level의 종류와 변환 회로
+    - Pull-up 저항과 open-drain 출력의 설계
+    - Optocoupler와 digital isolator의 비교와 선택 기준
+  전원 회로:
+    - LDO와 switching converter의 비교와 선택 기준
+    - Buck converter의 원리와 부품 선정
+    - Boost와 buck-boost converter의 비교
+    - 절연형 converter flyback, forward, LLC의 비교
+    - Switching converter의 voltage mode와 current mode 제어 비교
+    - 차량 12 V 전원의 전압 변동과 시험 기준
+    - 차량 전원 입력단의 보호 회로 설계
+    - 차량 탑재 장비의 전력 계산과 배선, fuse 선정
+    - 전원 인가 순서와 reset 감시 회로
+    - 배터리의 등가회로와 SOC 추정
+    - BMS의 구조와 cell balancing
+  전력 소자와 모터 구동:
+    - Si MOSFET, IGBT, SiC MOSFET, GaN HEMT의 비교와 선택 기준
+    - 전력 소자의 gate 구동과 스위칭 손실
+    - 전력 소자의 안전 동작 영역과 과전류 보호
+    - High-side와 low-side switch를 이용한 relay, solenoid 구동
+    - DC, BLDC, PMSM, 유도 모터의 비교와 선택 기준
+    - H-bridge와 PWM을 이용한 DC 모터 구동
+    - 3상 inverter의 원리와 PWM 방식
+    - 모터 전류 측정 방법의 비교
+    - 모터 위치 센서 resolver, encoder, Hall 센서의 비교
+    - 6-step 구동과 FOC의 비교와 선택 기준
+  PCB와 EMC:
+    - PCB 설계 절차와 층 구성
+    - Decoupling capacitor의 역할과 배치
+    - 고속 디지털 신호의 배선과 종단
+    - Ground loop의 원인과 접지, 차폐 방법
+    - ESD와 surge의 보호 회로
+    - EMI의 발생 원인과 필터 설계
+  측정과 고장 분석:
+    - 멀티미터를 이용한 전압, 전류, 저항 측정
+    - 오실로스코프와 probe를 이용한 신호 측정
+    - Logic analyzer를 이용한 디지털 신호 분석
+    - 전원 ripple과 순간 전압 강하의 측정
+    - 전자회로 고장의 증상별 원인과 점검 순서
+반도체 공학:
+  반도체 물성:
+    - 반도체의 종류와 용도
+    - 반도체의 결정 구조와 에너지 band
+    - Doping과 carrier 농도, Fermi level
+    - Drift, diffusion과 carrier의 생성·재결합
+    - Si, SiC, GaN의 물성 비교
+  접합과 소자 구조:
+    - PN 접합의 원리와 전류-전압 특성
+    - PN 접합의 breakdown과 접합 capacitance
+    - Schottky 접합과 ohmic 접합의 비교
+    - BJT의 구조와 전류 이득
+    - MOS capacitor와 문턱 전압
+    - MOSFET의 전류 식과 short-channel 효과
+    - Planar FET, FinFET, GAA의 구조 비교
+    - 전력 MOSFET, IGBT, GaN HEMT의 구조 비교
+  센서용 반도체:
+    - Photodiode, APD, SPAD의 구조 비교
+    - 라이다용 EEL과 VCSEL의 구조 비교
+    - CCD와 CMOS image sensor의 구조 비교
+    - MEMS 가속도계와 자이로의 구조
+    - 레이더용 SiGe BiCMOS와 RF CMOS의 비교
+    - Hall, AMR, GMR, TMR 자기 센서의 비교
+  메모리와 연산 반도체:
+    - SRAM, DRAM, NAND flash, NOR flash의 비교
+    - DDR, LPDDR, GDDR, HBM의 비교와 선택 기준
+    - SSD, eMMC, UFS의 기록 속도와 수명
+    - CPU, GPU, NPU의 연산 구조 비교
+    - 차량용 SoC의 구성과 TOPS의 해석
+  제조와 package:
+    - 반도체 제조 공정의 순서
+    - 노광 기술과 공정 node 표기의 의미
+    - 증착, 식각, 이온 주입 공정의 비교
+    - 반도체 package의 종류와 chiplet 구조
+    - Wafer 수율과 die 면적, 원가의 관계
+    - 반도체 test의 단계와 burn-in
+    - IDM, fabless, foundry, OSAT의 역할 비교
+  신뢰성과 차량용 기준:
+    - 반도체의 고장 메커니즘과 원인
+    - 반도체의 고장률과 수명 계산
+    - AEC-Q 시험 기준의 종류와 온도 등급
+    - Soft error의 원인과 ECC, lockstep 대책
 임베디드 SW:
   MCU와 개발 환경:
     - MCU, MPU, SoC의 차이와 차량용 제품의 선택 기준
@@ -412,42 +531,38 @@ ADAS 기능:
     - IR 반사 마커의 검출과 추적
     - 삼각측량과 IR 마커를 이용한 탑승자 이동량 측정
 장비 및 SW:
-  개요와 선정:
-    - 실차 시험 장비의 종류와 역할
-    - CAN 인터페이스의 종류와 선택 기준
-    - 리눅스용 CAN 인터페이스 설정
   OxTS:
     - OxTS의 제품군과 용도
-    - OxTS RT 시리즈의 구성과 초기화
+    - OxTS RT3000의 구성과 초기화
     - OxTS RT-Range를 이용한 차량 간 상대 측정
-    - NCOM, RCOM 프로토콜과 ROS 2 수신
+    - OxTS NCOM, RCOM 프로토콜과 ROS 2 수신
   Continental:
-    - 4D 레이더의 출력 데이터와 수신
-    - 4D 레이더의 설정과 시간 동기화
+    - ARS548의 출력 데이터와 수신
+    - ARS548의 설정과 시간 동기화
   Analog Devices:
-    - GMSL 카메라 그래버의 구성과 운용
+    - MAX96712를 이용한 GMSL 카메라 그래버의 구성과 운용
   Vector:
     - Vector의 제품군과 용도
     - CANoe, CANalyzer, CANape의 비교와 선택 기준
     - CANoe의 구성과 사용 방법
     - CANalyzer의 구성과 사용 방법
     - CANape를 이용한 ECU measurement와 calibration
-    - Vector VN 인터페이스의 종류와 선택 기준
+    - Vector VN1610, VN1630A, VN1640A, VN1670의 비교와 선택 기준
   dSPACE:
     - dSPACE의 제품군과 용도
-    - MicroAutoBox를 이용한 rapid control prototyping
+    - MicroAutoBox III를 이용한 rapid control prototyping
     - SCALEXIO를 이용한 HIL 시험
     - VEOS를 이용한 SIL 시험
     - ControlDesk의 구성과 사용 방법
     - ASM과 AURELION을 이용한 차량·센서 시뮬레이션
   NVIDIA:
     - NVIDIA의 자율주행 제품군과 용도
-    - DRIVE AGX와 DriveOS의 구성
-    - Jetson의 종류와 선택 기준
+    - DRIVE AGX Orin, Thor와 DriveOS의 구성
+    - Jetson Orin 시리즈와 Jetson Thor의 비교와 선택 기준
     - Omniverse와 Cosmos를 이용한 자율주행 시뮬레이션
   Dewesoft:
     - Dewesoft의 제품군과 용도
-    - Dewesoft DAQ 하드웨어의 종류와 선택 기준
+    - Dewesoft SIRIUS, KRYPTON, IOLITE의 비교와 선택 기준
     - DewesoftX를 이용한 차량 데이터 기록
   주행 시뮬레이터:
     - 주행 시뮬레이터의 종류와 선택 기준
@@ -458,7 +573,7 @@ ADAS 기능:
     - SCANeR의 구성과 사용 방법
     - CARLA의 구성과 사용 방법
   시험 장비:
-    - 시험 타깃과 조향·페달 로봇
+    - GVT 시험 타깃, AB Dynamics LaunchPad와 조향·페달 로봇의 구성
   주행시험장:
     - 국내 자동차 주행시험장(PG)의 시설, 비용, 신청 방법
 법규·표준·NCAP:

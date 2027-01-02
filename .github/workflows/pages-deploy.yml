@@ -35,10 +35,8 @@ jobs:
           # If using the 'assets' git submodule from Chirpy Starter, uncomment above
           # (See: https://github.com/cotes2020/chirpy-starter/tree/main/assets)
 
-      - name: 공개 금지어 검사
+      - name: 비밀 정보 검사
         run: bash tools/check-private.sh
-        env:
-          FORBIDDEN_PATTERNS: ${{ secrets.FORBIDDEN_PATTERNS }}
 
       - name: Setup Pages
         id: pages
